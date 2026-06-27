@@ -1,0 +1,62 @@
+<svg width="100%" viewBox="0 0 680 270" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>โลโก้หล่อฉ่าไม้แบบ พร้อมที่อยู่และเบอร์โทร</title>
+
+<!-- กรอบพื้นหลัง -->
+<rect x="40" y="25" width="600" height="220" rx="16" fill="#F5F2ED"/>
+<rect x="40" y="25" width="600" height="220" rx="16" fill="none" stroke="#DDD8D0" stroke-width="1"/>
+
+<!-- วงกลมสีเขียว -->
+<circle cx="142" cy="138" r="86" fill="#2D6A4F"/>
+<circle cx="142" cy="138" r="72" fill="none" stroke="#245A42" stroke-width="1.5"/>
+
+<!-- ตึก icon -->
+<rect x="100" y="103" width="52" height="60" rx="2" fill="white"/>
+<rect x="100" y="103" width="52" height="8" rx="1" fill="#A8D5BE"/>
+<rect x="107" y="115" width="10" height="12" rx="1" fill="#2D6A4F"/>
+<rect x="122" y="115" width="10" height="12" rx="1" fill="#2D6A4F"/>
+<rect x="137" y="115" width="10" height="12" rx="1" fill="#2D6A4F"/>
+<rect x="107" y="133" width="10" height="12" rx="1" fill="#2D6A4F"/>
+<rect x="122" y="133" width="10" height="12" rx="1" fill="#2D6A4F"/>
+<rect x="137" y="133" width="10" height="12" rx="1" fill="#2D6A4F"/>
+<rect x="117" y="151" width="18" height="12" rx="1" fill="#F5A623"/>
+
+<!-- เสาไม้แบบ -->
+<rect x="155" y="87" width="6" height="76" rx="2" fill="#F5A623"/>
+<rect x="170" y="87" width="6" height="76" rx="2" fill="#F5A623"/>
+<rect x="153" y="87" width="26" height="5" rx="2" fill="#D4881E"/>
+<rect x="153" y="105" width="26" height="4" rx="1.5" fill="#D4881E"/>
+<rect x="153" y="121" width="26" height="4" rx="1.5" fill="#D4881E"/>
+<rect x="153" y="137" width="26" height="4" rx="1.5" fill="#D4881E"/>
+<rect x="153" y="153" width="26" height="4" rx="1.5" fill="#D4881E"/>
+
+<!-- ฐาน -->
+<rect x="98" y="163" width="80" height="5" rx="2" fill="#245A42"/>
+
+<!-- หลังคา -->
+<rect x="106" y="87" width="46" height="18" rx="3" fill="#F5A623"/>
+<rect x="106" y="81" width="8" height="10" rx="1" fill="#D4881E"/>
+<rect x="119" y="81" width="8" height="10" rx="1" fill="#D4881E"/>
+<rect x="132" y="81" width="8" height="10" rx="1" fill="#D4881E"/>
+<rect x="145" y="81" width="8" height="10" rx="1" fill="#D4881E"/>
+
+<!-- ชื่อร้าน -->
+<text x="252" y="110" font-family="'TH Charm of AU',sans-serif" font-size="70" font-weight="800" fill="#1A1916" letter-spacing="0.5">หล่อฉ่า ไม้แบบ</text>
+
+<!-- เส้นคั่น -->
+<rect x="252" y="122" width="360" height="1.5" fill="#DDD8D0"/>
+
+<!-- ที่อยู่ -->
+<text x="252" y="150" font-family="'TH Charm of AU',sans-serif" font-size="25" fill="#4A4540">346 ม.13 ต.วาวี อ.แม่สรวย จ.เชียงราย</text>
+
+<!-- เส้นคั่น -->
+<rect x="252" y="160" width="360" height="1.5" fill="#DDD8D0"/>
+
+
+<!-- เบอร์โทร -->
+<circle cx="260" cy="200" r="20" fill="#2D6A4F"/>
+<text x="260" y="207" font-family="sans-serif" font-size="25" fill="white" text-anchor="middle">☎</text>
+<text x="300" y="207" font-family="'TH Charm of AU',sans-serif" font-size="30" fill="#1A1916">061-253-5014</text>
+<rect x="430" y="185" width="4" height="30" rx="1" fill="#C0BBB2"/>
+<text x="440" y="207" font-family="'TH Charm of AU',sans-serif" font-size="30" fill="#1A1916">086-114-4070</text>
+
+</svg>
