@@ -1,0 +1,2802 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>หล่อฉ่าไม้แบบ</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#1a1510">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="หล่อฉ่าไม้แบบ">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0ede8;
+  --surface: #faf9f6;
+  --card: #ffffff;
+  --border: #d8d4cc;
+  --border2: #c0bbb2;
+  --text: #1a1916;
+  --text2: #5a5750;
+  --text3: #8a847a;
+  --accent: #2d6a4f;
+  --accent-light: #e8f5ef;
+  --accent2: #b5451b;
+  --accent2-light: #fdf0ec;
+  --warn-light: #fef3c7;
+  --warn: #92400e;
+  --info-light: #eff6ff;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Sarabun', sans-serif; font-size: 16px; background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.6; }
+
+/* HEADER */
+.app-header { background: #1a1510; color: #fff; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.app-header .logo-wrap { display: flex; align-items: center; gap: 20px; }
+.app-header .logo-svg { width: 72px; height: 72px; flex-shrink: 0; }
+.app-header .logo-text h1 { font-size: 20px; font-weight: 700; color: #F5ECD0; letter-spacing: 1px; line-height: 1.3; }
+.app-header .logo-text .sub { font-size: 11px; color: #C4894A; font-family: 'IBM Plex Mono', monospace; margin-top: 2px; }
+.app-header .logo-text .addr { font-size: 10px; color: #7A6A50; margin-top: 2px; }
+.header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* NAV */
+.nav-tabs { display: flex; background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 32px; }
+.nav-tab { padding: 14px 22px; font-size: 15px; font-weight: 500; color: var(--text3); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.15s; user-select: none; }
+.nav-tab:hover { color: var(--text2); }
+.nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* MAIN */
+.main { max-width: 1060px; margin: 0 auto; padding: 24px 28px; }
+
+/* CARD */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); margin-bottom: 18px; overflow: hidden; }
+.card-header { padding: 14px 22px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; background: var(--surface); }
+.card-icon { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; background: var(--accent-light); }
+.card-header h2 { font-size: 15px; font-weight: 600; }
+.card-body { padding: 18px 22px; }
+
+/* FORM */
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 4px; }
+.form-group label { font-size: 12px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.4px; }
+.form-group input, .form-group select { height: 38px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 0 12px; font-size: 15px; font-family: 'Sarabun', sans-serif; color: var(--text); transition: border-color 0.15s, box-shadow 0.15s; outline: none; }
+.form-group input:focus, .form-group select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(45,106,79,0.12); background: #fff; }
+.form-group input[readonly] { background: var(--bg); color: var(--text2); }
+
+/* BUTTONS */
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: var(--radius); font-size: 14px; font-weight: 500; font-family: 'Sarabun', sans-serif; cursor: pointer; border: 1px solid transparent; transition: all 0.15s; outline: none; white-space: nowrap; }
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-primary:hover { background: #245a42; }
+.btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn-secondary:hover { background: var(--bg); border-color: var(--border2); }
+.btn-danger { background: #fff; color: var(--accent2); border-color: #fcd5c8; }
+.btn-danger:hover { background: var(--accent2-light); }
+.btn-sm { padding: 5px 10px; font-size: 13px; }
+.btn-xs { padding: 3px 8px; font-size: 12px; }
+.btn-lg { padding: 10px 24px; font-size: 16px; }
+.btn:active { transform: scale(0.98); }
+
+/* BADGE */
+.badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 100px; font-size: 12px; font-weight: 600; }
+.badge-green { background: var(--accent-light); color: var(--accent); }
+.badge-amber { background: var(--warn-light); color: var(--warn); }
+
+/* SUMMARY BAR */
+.summary-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 18px; }
+.sum-item { background: var(--card); padding: 14px 18px; }
+.sum-item .lbl { font-size: 11px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; }
+.sum-item .val { font-size: 22px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; color: var(--text); }
+.sum-item .val.green { color: var(--accent); }
+.sum-item .val.red { color: var(--accent2); }
+
+/* WOOD ROWS */
+.wood-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0ede8; }
+.wood-row:last-child { border-bottom: none; }
+.wood-pill { background: var(--accent-light); color: var(--accent); padding: 4px 12px; border-radius: 100px; font-weight: 700; font-size: 13px; min-width: 64px; text-align: center; font-family: 'IBM Plex Mono', monospace; }
+.wood-count { font-size: 14px; color: var(--text2); flex: 1; }
+.wood-meter { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--text3); }
+.wood-rm { background: none; border: none; color: var(--text3); cursor: pointer; font-size: 16px; padding: 4px 8px; border-radius: 6px; transition: all 0.15s; }
+.wood-rm:hover { background: var(--accent2-light); color: var(--accent2); }
+
+/* RESULT BOX */
+.result-box { background: var(--text); color: #fff; border-radius: var(--radius-lg); padding: 18px 22px; margin-top: 14px; }
+.result-box .rrow { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 14px; }
+.result-box .rrow:last-child { border-bottom: none; }
+.result-box .rrow span { color: rgba(255,255,255,0.5); font-size: 13px; }
+.result-box .rrow strong { font-family: 'IBM Plex Mono', monospace; }
+.result-box .total-row { margin-top: 10px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.15); display: flex; justify-content: space-between; align-items: center; }
+.result-box .total-val { font-size: 28px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; color: #6ee7a0; }
+
+/* RECORD CARDS */
+.record-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 8px; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 14px; }
+.record-card:hover { border-color: var(--border2); box-shadow: var(--shadow); }
+.rec-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--accent-light); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0; }
+.rec-name { font-weight: 600; font-size: 15px; }
+.rec-info { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.rec-price { margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 17px; font-weight: 700; color: var(--accent2); flex-shrink: 0; }
+
+/* MODAL */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.38); z-index: 100; align-items: center; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: var(--card); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: 26px 30px; max-width: 560px; width: 92%; max-height: 88vh; overflow-y: auto; }
+.modal h3 { font-size: 17px; font-weight: 600; margin-bottom: 18px; }
+.modal-footer { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+
+/* ITEMS TABLE */
+.items-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 14px; }
+.items-table th { background: var(--surface); padding: 8px 12px; text-align: left; font-weight: 600; font-size: 12px; color: var(--text2); border-bottom: 1px solid var(--border); }
+.items-table td { padding: 9px 12px; border-bottom: 1px solid #f0ede8; vertical-align: middle; }
+.items-table tr:last-child td { border-bottom: none; }
+
+/* EMPTY */
+.empty-state { text-align: center; padding: 44px 24px; color: var(--text3); }
+.empty-state .eico { font-size: 38px; margin-bottom: 10px; }
+
+/* ACTIONS BAR */
+.actions-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+
+/* TOAST */
+.toast { position: fixed; bottom: 26px; right: 26px; background: var(--text); color: #fff; padding: 13px 18px; border-radius: var(--radius); font-size: 14px; box-shadow: var(--shadow-md); z-index: 200; opacity: 0; transform: translateY(10px); transition: all 0.22s; max-width: 300px; }
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* TAB */
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* DETAIL LIST */
+.det-list { list-style: none; font-size: 14px; color: var(--text2); }
+.det-list li { padding: 5px 0; border-bottom: 1px solid #f5f3f0; }
+.det-list li:last-child { border-bottom: none; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+/* STOCK TABLE */
+.stock-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.stock-table th { background: var(--surface); padding: 10px 14px; text-align: left; font-weight: 600; font-size: 12px; color: var(--text2); border-bottom: 2px solid var(--border); text-transform: uppercase; letter-spacing: .4px; }
+.stock-table td { padding: 10px 14px; border-bottom: 1px solid #f0ede8; vertical-align: middle; }
+.stock-table tr:last-child td { border-bottom: none; }
+.stock-table tr:hover td { background: var(--surface); }
+.stock-input { width: 90px; height: 34px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); padding: 0 10px; font-size: 15px; font-family: 'IBM Plex Mono', monospace; font-weight: 600; text-align: center; color: var(--text); outline: none; transition: border-color .15s; }
+.stock-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(45,106,79,.12); background: #fff; }
+.stock-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 100px; font-size: 12px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; }
+.stock-ok { background: var(--accent-light); color: var(--accent); }
+.stock-low { background: var(--warn-light); color: var(--warn); }
+.stock-out { background: #fee2e2; color: #b91c1c; }
+.stock-badge { font-size: 10px; font-weight: 700; background: var(--accent); color: #fff; border-radius: 100px; padding: 1px 5px; margin-left: 2px; min-width: 16px; text-align: center; display: inline-block; }
+.stock-badge.low { background: #f59e0b; }
+.stock-badge.out { background: #ef4444; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+<div class="logo-wrap">
+  <img src="logo.svg" 
+       alt="หล่อฉ่าไม้แบบ" 
+       style="height:50px;object-fit:contain;">
+  <div class="logo-text">
+    <h1>หล่อฉ่าไม้แบบ</h1>
+    <div class="sub">346 หมู่ 13 ต.วาวี อ.แม่สรวย จ.เชียงราย</div>
+    <div class="addr">📞 061-253-5014 &nbsp;|&nbsp; 086-114-4070</div>
+  </div>
+</div>
+  <div class="header-actions">
+    <button class="btn btn-secondary btn-sm" onclick="exportCSV()">📤 Export CSV</button>
+    <button class="btn btn-secondary btn-sm" onclick="exportJSON()">💾 สำรองข้อมูล</button>
+    <button class="btn btn-secondary btn-sm" onclick="document.getElementById('importFile').click()">📂 นำเข้า</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="doImport(event)">
+    <button class="btn btn-secondary btn-sm" onclick="openShopSettings()" style="border-color:#C4894A;color:#C4894A;">⚙️ ตั้งค่าร้าน</button>
+  </div>
+</header>
+
+<nav class="nav-tabs">
+  <div class="nav-tab active" onclick="switchTab('rent',this)">📋 เช่าไม้แบบ</div>
+  <div class="nav-tab" onclick="switchTab('returns',this)">🔄 คืนไม้แบบ</div>
+  <div class="nav-tab" onclick="switchTab('records',this)">📊 ประวัติทั้งหมด</div>
+  <div class="nav-tab" onclick="switchTab('editcustomer',this)">✏️ แก้ไขชื่อลูกค้า</div>
+  <div class="nav-tab" onclick="switchTab('stock',this)" id="nav-stock">📦 จัดการสต็อก</div>
+</nav>
+
+<main class="main">
+
+<!-- ===== TAB RENT ===== -->
+<div id="tab-rent" class="tab-content active">
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">👤</div>
+      <h2>ข้อมูลผู้เช่า</h2>
+    </div>
+    <div class="card-body">
+      <div class="form-grid">
+        <div class="form-group" style="position:relative;">
+          <label>ชื่อ-สกุล *</label>
+          <input type="text" id="r_fname" placeholder="กรอกชื่อผู้เช่า" autocomplete="off" oninput="onFnameInput()" onblur="hideFnameSuggest()" onkeydown="onFnameKeydown(event)">
+          <div id="fname-suggest" style="display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);border:1.5px solid var(--accent);border-radius:var(--radius);box-shadow:0 4px 16px rgba(0,0,0,0.12);z-index:200;max-height:220px;overflow-y:auto;margin-top:2px;"></div>
+        </div>
+        <div class="form-group">
+          <label>เบอร์โทร</label>
+          <input type="tel" id="r_tel" maxlength="10" placeholder="0801234567">
+        </div>
+        <div class="form-group">
+          <label>วันที่เช่า</label>
+          <input type="date" id="r_ddat" onchange="calcDays()">
+        </div>
+        <div class="form-group">
+          <label>เวลาเช่า</label>
+          <input type="time" id="r_tdat" onchange="calcDays()">
+        </div>
+        <div class="form-group">
+          <label>วันที่คืน (กำหนด)</label>
+          <input type="date" id="r_bdat" onchange="calcDays()">
+        </div>
+        <div class="form-group">
+          <label>จำนวนวันยืม</label>
+          <input type="text" id="r_ndat" readonly placeholder="—">
+        </div>
+        <div class="form-group" style="justify-content:flex-end;padding-top:6px;">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--text2);text-transform:none;letter-spacing:0;">
+            <input type="checkbox" id="r_no_sunday" onchange="calcDays()" style="width:16px;height:16px;accent-color:var(--accent);cursor:pointer;flex-shrink:0;">
+            <span>🚫 ไม่ทำงานวันอาทิตย์<br><span style="font-size:11px;font-weight:400;color:var(--text3);">(หักวันอาทิตย์ที่คั่นกลาง)</span></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🪵</div>
+      <h2>รายการไม้แบบ</h2>
+    </div>
+    <div class="card-body">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-bottom:14px;" id="wood-btn-grid"></div>
+      <div class="empty-state" id="wood-empty"><div class="eico">🪵</div><p>ยังไม่มีรายการ — กดปุ่มด้านบนเพื่อเพิ่ม</p></div>
+      <div id="wood-list"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">💰</div>
+      <h2>ค่าใช้จ่ายเพิ่มเติม</h2>
+    </div>
+    <div class="card-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>ค่าขนส่ง (บาท)</label>
+          <input type="number" id="r_addsum" value="0" min="0" oninput="calcResult()" onkeydown="if(event.key==='Enter'){event.preventDefault();calcResult();}">
+        </div>
+        <div class="form-group">
+          <label>ค่าไม้ยูคา (บาท)</label>
+          <input type="number" id="r_addnamu" value="0" min="0" oninput="calcResult()" onkeydown="if(event.key==='Enter'){event.preventDefault();calcResult();}">
+        </div>
+        <div class="form-group">
+          <label>ท้องคาน (อัน)</label>
+          <input type="number" id="r_addkan" value="0" min="0" oninput="calcResult()" onkeydown="if(event.key==='Enter'){event.preventDefault();calcResult();}">
+        </div>
+        <div class="form-group" style="grid-column:1/-1;">
+          <label>อื่นๆ — ระบุรายการ</label>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="r_addother_label" placeholder="เช่น ค่าแรง, ค่าอุปกรณ์..." style="flex:1;">
+            <input type="number" id="r_addother" value="0" min="0" style="width:140px;" oninput="calcResult()" onkeydown="if(event.key==='Enter'){event.preventDefault();calcResult();}">
+          </div>
+        </div>
+      </div>
+      <div id="result-wrap" style="display:none;">
+        <div class="result-box" id="result-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:10px;justify-content:flex-end;padding-bottom:8px;">
+    <button class="btn btn-secondary btn-lg" onclick="clearRentForm()">🗑 ล้างข้อมูล</button>
+    <button class="btn btn-primary btn-lg" onclick="saveRent()">💾 บันทึกรายการ</button>
+  </div>
+</div>
+
+<!-- ===== TAB RETURNS ===== -->
+<div id="tab-returns" class="tab-content">
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🔍</div>
+      <h2>ค้นหาผู้เช่า (กำลังเช่าอยู่)</h2>
+    </div>
+    <div class="card-body">
+      <div style="display:flex;gap:10px;align-items:flex-end;margin-bottom:14px;">
+        <div class="form-group" style="flex:1;">
+          <label>ชื่อ หรือ เบอร์โทร</label>
+          <input type="text" id="ret_search" placeholder="พิมพ์เพื่อค้นหา..." oninput="searchRenter()">
+        </div>
+      </div>
+      <div id="ret_results"></div>
+    </div>
+  </div>
+
+  <div id="ret_form_area" style="display:none;">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">✅</div>
+        <h2>บันทึกการคืน</h2>
+      </div>
+      <div class="card-body">
+        <div id="ret_info" style="margin-bottom:14px;padding:14px;background:var(--info-light);border-radius:var(--radius);border:1px solid #bfdbfe;font-size:14px;line-height:1.8;"></div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>วันที่คืนจริง</label>
+            <input type="date" id="ret_date" oninput="calcLateFee()">
+          </div>
+          <div class="form-group">
+            <label>เวลาคืน</label>
+            <input type="time" id="ret_time">
+          </div>
+        </div>
+        <div id="late_fee_box" style="display:none;margin-top:12px;padding:14px 18px;border-radius:var(--radius);border:1.5px solid #fcd5c8;background:var(--accent2-light);font-size:14px;line-height:2;"></div>
+        <div class="form-group" style="margin-top:12px;">
+          <label>🔨 ค่าปรับชำรุด / ขาดแผ่น (บาท)</label>
+          <div style="display:flex;gap:8px;">
+            <input type="number" id="ret_damage_fine" min="0" step="any" value="0" placeholder="0"
+              style="width:160px;padding:8px 12px;border:1.5px solid var(--border);border-radius:var(--radius);font-family:'IBM Plex Mono',monospace;font-size:15px;background:var(--surface);color:var(--text);"
+              oninput="calcLateFee()">
+            <input type="text" id="ret_damage_note" placeholder="เช่น ชำรุด 3 แผ่น, ขาดแผ่น M120..."
+              style="flex:1;padding:8px 12px;border:1.5px solid var(--border);border-radius:var(--radius);font-family:'Sarabun',sans-serif;font-size:14px;background:var(--surface);color:var(--text);">
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:12px;">
+          <label>🏷️ ส่วนลด (บาท)</label>
+          <input type="number" id="ret_discount" min="0" step="any" value="0" placeholder="0"
+            style="width:100%;padding:8px 12px;border:1.5px solid #bbf7d0;border-radius:var(--radius);font-family:'IBM Plex Mono',monospace;font-size:15px;background:#f0fdf4;color:var(--text);"
+            oninput="calcLateFee()">
+        </div>
+        <div class="form-group" style="margin-top:12px;">
+          <label>💵 จำนวนเงินที่รับ (บาท)</label>
+          <input type="number" id="ret_cash" min="0" step="any" placeholder="0" oninput="calcReturnChange()"
+            style="width:100%;padding:8px 12px;border:1.5px solid var(--border);border-radius:var(--radius);font-family:'IBM Plex Mono',monospace;font-size:15px;background:var(--surface);color:var(--text);">
+          <div id="ret_change_box" style="display:none;margin-top:8px;padding:10px 14px;border-radius:var(--radius);background:#f0fdf4;border:1.5px solid #86efac;font-size:14px;font-family:'Sarabun',sans-serif;"></div>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+          <button class="btn btn-secondary" onclick="cancelReturn()">ยกเลิก</button>
+          <button class="btn btn-primary" onclick="confirmReturn()">✅ ยืนยันการคืน</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB RECORDS ===== -->
+<div id="tab-records" class="tab-content">
+  <div class="actions-bar">
+    <input type="text" id="rec_search" placeholder="🔍 ค้นหาชื่อ..." style="height:36px;padding:0 14px;border:1px solid var(--border);border-radius:var(--radius);font-size:14px;font-family:'Sarabun',sans-serif;outline:none;width:200px;" oninput="renderRecords()">
+    <div style="display:flex;gap:6px;">
+      <button class="btn btn-sm" id="f-all" onclick="filterRecords('all')">ทั้งหมด</button>
+      <button class="btn btn-secondary btn-sm" id="f-active" onclick="filterRecords('active')">กำลังเช่า</button>
+      <button class="btn btn-secondary btn-sm" id="f-returned" onclick="filterRecords('returned')">คืนแล้ว</button>
+    </div>
+    <button class="btn btn-danger btn-sm" style="margin-left:auto;" onclick="clearAllData()">🗑 ลบทั้งหมด</button>
+  </div>
+
+  <div class="summary-bar">
+    <div class="sum-item"><div class="lbl">รายการทั้งหมด</div><div class="val" id="s_total">0</div></div>
+    <div class="sum-item"><div class="lbl">กำลังเช่า</div><div class="val green" id="s_active">0</div></div>
+    <div class="sum-item"><div class="lbl">คืนแล้ว</div><div class="val" id="s_returned">0</div></div>
+    <div class="sum-item"><div class="lbl">ยอดรวม (฿)</div><div class="val red" id="s_revenue">0</div></div>
+  </div>
+
+  <div id="records-list"></div>
+</div>
+
+<!-- ===== TAB EDIT CUSTOMER ===== -->
+<div id="tab-editcustomer" class="tab-content">
+  <div class="card">
+    <div class="card-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>ค้นหาโดย ชื่อ หรือ เบอร์โทร</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="text" id="ec_search" placeholder="พิมพ์ชื่อหรือเบอร์โทร..." oninput="searchCustomers()" style="flex:1;">
+            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('ec_search').value=''; searchCustomers();" title="ล้างการค้นหา" style="white-space:nowrap;flex-shrink:0;">✕ ล้าง</button>
+          </div>
+        </div>
+      </div>
+      <div id="ec-search-results" style="margin-top:20px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB STOCK ===== -->
+<div id="tab-stock" class="tab-content">
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">📦</div>
+      <h2>จัดการสต็อกสินค้า</h2>
+      <button class="btn btn-primary btn-sm" style="margin-left:auto;" onclick="saveStock()">💾 บันทึกสต็อก</button>
+    </div>
+    <div class="card-body" style="padding:0;">
+      <div style="padding:14px 22px 10px;font-size:13px;color:var(--text2);">
+        กำหนดจำนวนสินค้าทั้งหมดที่มีในคลัง ระบบจะหักอัตโนมัติเมื่อมีการเช่า และเพิ่มคืนเมื่อนำสินค้ามาคืน
+      </div>
+      <div style="padding:0 22px 6px;font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;">🪵 แบบคาน</div>
+      <table class="stock-table">
+        <thead><tr>
+          <th>ขนาด</th>
+          <th>สต็อกทั้งหมด (แผ่น)</th>
+          <th>ให้เช่าอยู่</th>
+          <th>คงเหลือ</th>
+        </tr></thead>
+        <tbody id="stock-beam-body"></tbody>
+      </table>
+      <div style="padding:14px 22px 6px;font-size:11px;font-weight:700;color:#7c3aed;text-transform:uppercase;letter-spacing:.5px;margin-top:8px;">🏛 แบบเสา</div>
+      <table class="stock-table">
+        <thead><tr>
+          <th>ขนาด</th>
+          <th>สต็อกทั้งหมด (ต้น)</th>
+          <th>ให้เช่าอยู่</th>
+          <th>คงเหลือ</th>
+        </tr></thead>
+        <tbody id="stock-pillar-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- PRINT RECEIPT MODAL -->
+<div class="modal-overlay" id="print-modal">
+  <div class="modal" style="max-width:480px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h3 style="margin:0;">🖨️ พิมพ์ใบเสร็จ</h3>
+      <button class="btn btn-secondary btn-sm" onclick="closePrintModal()">✕ ปิด</button>
+    </div>
+    <div style="background:#f5f5f5;border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:16px;display:flex;justify-content:center;align-items:flex-start;">
+      <div id="receipt-preview" style="background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.12);font-family:'Sarabun',sans-serif;font-size:14px;line-height:1.8;width:302px;min-height:200px;padding:16px 18px;"></div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn btn-secondary" onclick="closePrintModal()">ปิด</button>
+      <button class="btn btn-primary btn-lg" onclick="doPrint()">🖨️ พิมพ์</button>
+    </div>
+  </div>
+</div>
+
+<!-- WOOD QTY POPUP -->
+<div class="modal-overlay" id="wood-popup">
+  <div class="modal" style="max-width:320px;text-align:center;">
+    <h3 id="wood-popup-title" style="margin-bottom:6px;"></h3>
+    <p id="wood-popup-sub" style="font-size:13px;color:var(--text3);margin-bottom:18px;"></p>
+    <div style="margin-bottom:22px;">
+      <label style="font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:8px;">จำนวน (แผ่น)</label>
+      <input id="wood-popup-qty" type="number" min="1" value="1"
+        style="width:100%;height:52px;font-size:28px;font-weight:700;font-family:'IBM Plex Mono',monospace;text-align:center;border:2px solid var(--accent);border-radius:var(--radius);background:var(--accent-light);color:var(--accent);outline:none;padding:0 12px;"
+        onkeydown="if(event.key==='Enter') confirmWoodQty()">
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center;">
+      <button class="btn btn-secondary" onclick="closeWoodPopup()">ยกเลิก</button>
+      <button class="btn btn-primary btn-lg" onclick="confirmWoodQty()">✅ เพิ่มรายการ</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="detail-modal">
+  <div class="modal">
+    <h3 id="modal-title"></h3>
+    <div id="modal-content"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal()">ปิด</button>
+      <button class="btn btn-secondary" id="modal-print" onclick="">🖨️ พิมพ์</button>
+      <button class="btn btn-danger" id="modal-del" onclick="">🗑 ลบรายการนี้</button>
+    </div>
+  </div>
+</div>
+
+<!-- SHOP SETTINGS MODAL -->
+<div class="modal-overlay" id="shop-settings-modal">
+  <div class="modal" style="max-width:520px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+      <h3 style="margin:0;">⚙️ ตั้งค่าข้อมูลร้านค้า</h3>
+      <button class="btn btn-secondary btn-sm" onclick="closeShopSettings()">✕ ปิด</button>
+    </div>
+
+    <!-- Logo upload -->
+    <div style="margin-bottom:18px;">
+      <label style="font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:8px;">Logo ร้าน (หัวบิล)</label>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div id="shop-logo-preview" style="width:72px;height:72px;border:2px dashed var(--border2);border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--surface);flex-shrink:0;">
+          <span style="font-size:24px;color:var(--text3);">🏪</span>
+        </div>
+        <div style="flex:1;">
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('shop-logo-file').click()" style="margin-bottom:6px;">📁 เลือกรูป Logo</button>
+          <input type="file" id="shop-logo-file" accept="image/*" style="display:none" onchange="handleLogoUpload(event)">
+          <button class="btn btn-danger btn-sm" onclick="clearShopLogo()">🗑 ลบ Logo</button>
+          <div style="font-size:11px;color:var(--text3);margin-top:5px;">รองรับ JPG, PNG, GIF, WebP · แนะนำขนาด 200×200px</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shop info fields -->
+    <div class="form-grid" style="grid-template-columns:1fr;">
+      <div class="form-group">
+        <label>ชื่อร้าน *</label>
+        <input type="text" id="ss-name" placeholder="เช่น หล่อฉ่าไม้แบบ">
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>เบอร์โทร 1</label>
+        <input type="tel" id="ss-tel1" placeholder="061-253-5014">
+      </div>
+      <div class="form-group">
+        <label>เบอร์โทร 2</label>
+        <input type="tel" id="ss-tel2" placeholder="086-114-4070">
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:14px;">
+      <label>ที่อยู่</label>
+      <input type="text" id="ss-addr" placeholder="346 ม.13 ต.วาวี อ.แม่สรวย จ.เชียงราย">
+    </div>
+
+    <!-- Preview -->
+    <div style="background:#f5f5f5;border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:18px;">
+      <div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px;">ตัวอย่างหัวบิล</div>
+      <div id="ss-bill-preview" style="background:#fff;padding:12px 14px;border-radius:6px;font-family:'Sarabun',sans-serif;font-size:13px;display:flex;align-items:center;gap:10px;"></div>
+    </div>
+
+    <div class="modal-footer" style="margin-top:0;">
+      <button class="btn btn-secondary" onclick="closeShopSettings()">ยกเลิก</button>
+      <button class="btn btn-primary" onclick="saveShopSettings()">💾 บันทึกข้อมูลร้าน</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// =============================================
+// ระบบเก็บข้อมูลในเครื่อง (localStorage)
+// แทนที่ API/MySQL เดิมทั้งหมด — ไม่ต้องมีเซิร์ฟเวอร์
+// ข้อมูลจะอยู่ในเบราว์เซอร์นี้ บนเครื่องนี้ ถาวร (ปิด-เปิดใหม่ไม่หาย)
+// =============================================
+const LS_RENTALS_KEY = 'app_rentals_v1';
+const LS_STOCK_KEY    = 'app_stock_v1';
+const LS_SHOP_KEY      = 'app_shop_v1';
+
+function _lsReadJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return fallback;
+    return JSON.parse(raw);
+  } catch (e) { return fallback; }
+}
+function _lsWriteJSON(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
+function _lsGetRentals() { return _lsReadJSON(LS_RENTALS_KEY, []); }
+function _lsSaveRentals(arr) { _lsWriteJSON(LS_RENTALS_KEY, arr); }
+
+// นับวันอาทิตย์ที่คั่นกลาง (ไม่นับวันแรก ไม่นับวันสุดท้าย) — เหมือนฝั่ง PHP เดิม
+function _countSundaysBetween(d1, d2) {
+  let count = 0;
+  let cur = new Date(d1 + 'T00:00:00').getTime() + 86400000; // เริ่มวันถัดไป
+  const end = new Date(d2 + 'T00:00:00').getTime();
+  while (cur < end) {
+    if (new Date(cur).getDay() === 0) count++;
+    cur += 86400000;
+  }
+  return count;
+}
+function _calcNdat(ddatRaw, tdatRaw, bdat, noSun) {
+  let effectiveStart = ddatRaw;
+  if (tdatRaw && tdatRaw.slice(0,5) >= '15:00') {
+    const d = new Date(ddatRaw + 'T00:00:00');
+    d.setDate(d.getDate() + 1);
+    effectiveStart = d.toISOString().slice(0,10);
+  }
+  let diff = Math.round((new Date(bdat+'T00:00:00') - new Date(effectiveStart+'T00:00:00')) / 86400000) + 1;
+  if (noSun) diff -= _countSundaysBetween(ddatRaw, bdat);
+  return Math.max(1, diff);
+}
+
+// จำลอง endpoint เดิม (rentals.php) ทั้งหมดด้วย localStorage
+// คืนค่ารูปแบบเดียวกับที่ json.ok / json.error / json.data ฯลฯ คาดหวัง
+const LocalAPI = {
+
+  // ── GET list (status/q filter) + summary ──
+  list(status='all', q='') {
+    let rows = _lsGetRentals();
+    if (status === 'active')   rows = rows.filter(r => r.status === 'active');
+    if (status === 'returned') rows = rows.filter(r => r.status === 'returned');
+    if (q) {
+      const qq = q.toLowerCase();
+      rows = rows.filter(r => (r.fname||'').toLowerCase().includes(qq) || (r.tel||'').includes(q));
+    }
+    rows = rows.slice().sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+    const all = _lsGetRentals();
+    const summary = { total: 0, active: 0, returned: 0, revenue: 0 };
+    all.forEach(r => {
+      summary.total++;
+      if (r.status === 'active') summary.active++;
+      if (r.status === 'returned') {
+        summary.returned++;
+        summary.revenue += (parseFloat(r.btotal)||0) + (parseFloat(r.lateFine)||0);
+      }
+    });
+    return { ok: true, data: rows, summary };
+  },
+
+  // ── GET stock ──
+  getStock() {
+    return { ok: true, stock: _lsReadJSON(LS_STOCK_KEY, {}) };
+  },
+
+  // ── GET shop settings ──
+  getShop() {
+    return { ok: true, settings: _lsReadJSON(LS_SHOP_KEY, {}) };
+  },
+
+  // ── POST save (new rental) ──
+  save(body) {
+    const id = (body.id || '').trim();
+    if (!id) return { ok: false, error: 'id ไม่ถูกต้อง' };
+    const ddatRaw = body.ddat || new Date().toISOString().slice(0,10);
+    const tdatRaw = body.tdat || '';
+    const bdat = (body.bdat || ddatRaw).trim();
+    const noSun = !!body.noSun;
+    const ndatCalc = _calcNdat(ddatRaw, tdatRaw, bdat, noSun);
+
+    const rec = {
+      id,
+      billNo: (body.billNo || '').trim(),
+      status: 'active',
+      fname: (body.fname || '').trim(),
+      tel: (body.tel || '').trim(),
+      ddat: ddatRaw,
+      tdat: tdatRaw || null,
+      bdat,
+      ndat: ndatCalc,
+      noSun,
+      woodItems: body.woodItems || [],
+      sumM: parseFloat(body.sumM) || 0,
+      addsum: parseInt(body.addsum) || 0,
+      addnamu: parseInt(body.addnamu) || 0,
+      addkan: parseInt(body.addkan) || 0,
+      addother: parseInt(body.addother) || 0,
+      addotherlabel: (body.addotherlabel || 'อื่นๆ').trim(),
+      btotal: parseFloat(body.btotal) || 0,
+      returnDate: null,
+      returnTime: null,
+      lateDays: 0,
+      lateFine: 0,
+      finalTotal: null,
+      cashReceived: 0,
+      damageFine: 0,
+      damageNote: '',
+      discount: 0,
+      createdAt: body.createdAt ? new Date(body.createdAt).toISOString() : new Date().toISOString(),
+    };
+    const rows = _lsGetRentals();
+    rows.push(rec);
+    _lsSaveRentals(rows);
+    return { ok: true, id };
+  },
+
+  // ── POST update_fname ──
+  updateFname(body) {
+    const id = (body.id || '').trim();
+    const fname = (body.fname || '').trim();
+    const tel = (body.tel || '').trim();
+    if (!id) return { ok: false, error: 'id ไม่ถูกต้อง' };
+    if (!fname) return { ok: false, error: 'ชื่อลูกค้าไม่ถูกต้อง' };
+    const rows = _lsGetRentals();
+    const rec = rows.find(r => r.id === id);
+    if (!rec) return { ok: false, error: 'ไม่พบรายการ id: ' + id };
+    rec.fname = fname;
+    rec.tel = tel;
+    _lsSaveRentals(rows);
+    return { ok: true, id, fname, tel };
+  },
+
+  // ── POST update_rental_info ──
+  updateRentalInfo(body) {
+    const id = (body.id || '').trim();
+    const fname = (body.fname || '').trim();
+    const tel = (body.tel || '').trim();
+    const ddat = (body.ddat || '').trim();
+    const tdat = (body.tdat || '').trim();
+    const bdat = (body.bdat || '').trim();
+    const noSun = !!body.noSun;
+    if (!id) return { ok: false, error: 'id ไม่ถูกต้อง' };
+    if (!fname) return { ok: false, error: 'ชื่อลูกค้าไม่ถูกต้อง' };
+    if (!ddat) return { ok: false, error: 'วันที่เช่าไม่ถูกต้อง' };
+    if (!bdat) return { ok: false, error: 'วันที่คืนไม่ถูกต้อง' };
+
+    const rows = _lsGetRentals();
+    const rec = rows.find(r => r.id === id);
+    if (!rec) return { ok: false, error: 'ไม่พบรายการ id: ' + id };
+
+    const ndat = _calcNdat(ddat, tdat, bdat, noSun);
+    rec.fname = fname;
+    rec.tel = tel;
+    rec.ddat = ddat;
+    rec.tdat = tdat || null;
+    rec.bdat = bdat;
+    rec.ndat = ndat;
+    rec.noSun = noSun;
+    _lsSaveRentals(rows);
+    return { ok: true, id, ndat };
+  },
+
+  // ── POST update_bill ──
+  updateBill(body) {
+    const id = (body.id || '').trim();
+    const billNo = (body.billNo || '').trim();
+    if (!id) return { ok: false, error: 'id ไม่ถูกต้อง' };
+    if (!billNo) return { ok: false, error: 'billNo ไม่ถูกต้อง' };
+    const rows = _lsGetRentals();
+    const dup = rows.find(r => r.billNo === billNo && r.id !== id);
+    if (dup) return { ok: false, error: 'เลขบิล ' + billNo + ' ถูกใช้งานแล้ว' };
+    const rec = rows.find(r => r.id === id);
+    if (!rec) return { ok: false, error: 'ไม่พบรายการ id: ' + id };
+    rec.billNo = billNo;
+    _lsSaveRentals(rows);
+    return { ok: true, id, billNo };
+  },
+
+  // ── POST return ──
+  returnRental(body) {
+    const id = (body.id || '').trim();
+    if (!id) return { ok: false, error: 'id ไม่ถูกต้อง' };
+    const rows = _lsGetRentals();
+    const rec = rows.find(r => r.id === id);
+    if (!rec) return { ok: false, error: 'ไม่พบรายการ id: ' + id };
+    rec.status = 'returned';
+    rec.returnDate = body.returnDate || new Date().toISOString().slice(0,10);
+    rec.returnTime = body.returnTime || null;
+    rec.lateDays = parseInt(body.lateDays) || 0;
+    rec.lateFine = parseFloat(body.lateFine) || 0;
+    rec.finalTotal = parseFloat(body.finalTotal) || 0;
+    rec.cashReceived = parseFloat(body.cashReceived) || 0;
+    rec.damageFine = parseFloat(body.damageFine) || 0;
+    rec.damageNote = (body.damageNote || '').trim();
+    rec.discount = parseFloat(body.discount) || 0;
+    _lsSaveRentals(rows);
+    return { ok: true, id };
+  },
+
+  // ── POST save_stock ──
+  saveStock(body) {
+    const stock = body.stock || {};
+    const current = _lsReadJSON(LS_STOCK_KEY, {});
+    Object.keys(stock).forEach(code => {
+      const cleanCode = code.replace(/[^A-Za-z0-9\-]/g, '');
+      const qty = stock[code];
+      if (qty === null || qty === '' || qty === undefined) {
+        delete current[cleanCode];
+      } else {
+        current[cleanCode] = Math.max(0, parseInt(qty) || 0);
+      }
+    });
+    _lsWriteJSON(LS_STOCK_KEY, current);
+    return { ok: true, message: 'บันทึกสต็อกสำเร็จ' };
+  },
+
+  // ── POST save_shop ──
+  saveShop(body) {
+    const allowed = ['name', 'addr', 'tel1', 'tel2', 'logo'];
+    const current = _lsReadJSON(LS_SHOP_KEY, {});
+    allowed.forEach(field => {
+      if (Object.prototype.hasOwnProperty.call(body, field)) {
+        current[field] = body[field] || '';
+      }
+    });
+    _lsWriteJSON(LS_SHOP_KEY, current);
+    return { ok: true, message: 'บันทึกข้อมูลร้านสำเร็จ' };
+  },
+
+  // ── DELETE ──
+  remove(id) {
+    if (!id) return { ok: false, error: 'id ไม่ถูกต้อง' };
+    let rows = _lsGetRentals();
+    rows = rows.filter(r => r.id !== id);
+    _lsSaveRentals(rows);
+    return { ok: true, id };
+  },
+};
+
+let woodItems = [];
+let curFilter = 'all';
+let selReturnId = null;
+let _cachedData = null; // cache ระหว่าง session
+let _activeData = null;  // cache เฉพาะ active rentals สำหรับ calcRented()
+
+function genId() { return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+
+// สร้างเลขบิล YYYYMM-XXX (ปีพ.ศ. + เดือน + ลำดับ)
+function genBillNo() {
+  const now = new Date();
+  const year = now.getFullYear() + 543;
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const prefix = `${year}${month}`;
+  const all = getData();
+  let maxSeq = 0;
+  all.forEach(r => {
+    if (r.billNo && r.billNo.startsWith(prefix + '-')) {
+      const seq = parseInt(r.billNo.split('-')[1]) || 0;
+      if (seq > maxSeq) maxSeq = seq;
+    }
+  });
+  return `${prefix}-${String(maxSeq + 1).padStart(3, '0')}`;
+}
+
+// ── ดึงข้อมูลจากเครื่อง (localStorage) ──
+async function fetchAllRentals(status='all', q='') {
+  const json = LocalAPI.list(status, q);
+  if (!json.ok) throw new Error(json.error || 'โหลดข้อมูลไม่สำเร็จ');
+  _cachedData = json.data;
+  // อัปเดต _activeData เสมอเมื่อดึง all หรือ active
+  if (status === 'all') _activeData = json.data.filter(r => r.status === 'active');
+  else if (status === 'active') _activeData = json.data;
+  return json;
+}
+
+// ── บันทึกการเช่าลงเครื่อง ──
+async function apiSaveRent(rec) {
+  const json = LocalAPI.save({ ...rec });
+  if (!json.ok) throw new Error(json.error || 'บันทึกไม่สำเร็จ');
+  return json;
+}
+
+// ── บันทึกการคืนลงเครื่อง ──
+async function apiConfirmReturn(id, returnDate, returnTime, lateDays, lateFine, finalTotal, cashReceived, damageFine, damageNote, discount) {
+  const json = LocalAPI.returnRental({ id, returnDate, returnTime, lateDays, lateFine, finalTotal, cashReceived: cashReceived||0, damageFine: damageFine||0, damageNote: damageNote||'', discount: discount||0 });
+  if (!json.ok) throw new Error(json.error || 'บันทึกการคืนไม่สำเร็จ');
+  return json;
+}
+
+// ── ลบรายการจากเครื่อง ──
+async function apiDelete(id) {
+  const json = LocalAPI.remove(id);
+  if (!json.ok) throw new Error(json.error || 'ลบไม่สำเร็จ');
+  return json;
+}
+
+// ── assign เลขบิลให้รายการที่ยังไม่มี ──
+async function assignBillNo(id) {
+  // ดึงข้อมูลล่าสุดก่อน เพื่อให้ genBillNo() นับถูกต้อง
+  await fetchAllRentals();
+  const billNo = genBillNo();
+  const json = LocalAPI.updateBill({ id, billNo });
+  if (!json.ok) throw new Error(json.error || 'กำหนดเลขบิลไม่สำเร็จ');
+  return json;
+}
+
+// ── compat: getData ใช้ cache ──
+function getData() { return _cachedData || []; }
+
+function switchTab(name, el) {
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  el.classList.add('active');
+  if(name==='records') renderRecords();
+  if(name==='returns') searchRenter();
+  if(name==='editcustomer') searchCustomers();
+  if(name==='stock') { loadStock().then(()=>{ renderStockTable(); updateWoodBtnBadges(); }); }
+}
+
+function selectRenter(id) {
+  const r=getData().find(x=>x.id===id); if(!r) return;
+  selReturnId=id;
+  selectReturn(id);
+  document.getElementById('ret_form_area').style.display='';
+}
+
+// ── Autocomplete ชื่อผู้เช่า ──────────────────────────────
+let _fnameSelectedIdx = -1;
+
+function onFnameInput() {
+  const q = (document.getElementById('r_fname').value || '').trim().toLowerCase();
+  const box = document.getElementById('fname-suggest');
+  _fnameSelectedIdx = -1;
+  if (q.length < 1) { box.style.display = 'none'; return; }
+
+  // ดึงรายชื่อไม่ซ้ำจาก cache (เรียงตามล่าสุด)
+  const all = getData();
+  const seen = new Set();
+  const matches = [];
+  for (const r of all) {
+    const key = r.fname + '|' + (r.tel||'');
+    if (seen.has(key)) continue;
+    if (r.fname.toLowerCase().includes(q) || (r.tel||'').includes(q)) {
+      seen.add(key);
+      matches.push(r);
+    }
+    if (matches.length >= 8) break;
+  }
+
+  if (!matches.length) { box.style.display = 'none'; return; }
+
+  box.innerHTML = matches.map((r, i) => `
+    <div class="fname-item" data-idx="${i}" data-fname="${r.fname.replace(/"/g,'&quot;')}" data-tel="${(r.tel||'').replace(/"/g,'&quot;')}"
+      style="padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);font-family:'Sarabun',sans-serif;"
+      onmousedown="pickFname(this)">
+      <div style="width:32px;height:32px;border-radius:50%;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;">${r.fname.slice(0,2).toUpperCase()}</div>
+      <div>
+        <div style="font-size:14px;font-weight:600;color:var(--text1);">${r.fname}</div>
+        <div style="font-size:12px;color:var(--text3);">📞 ${r.tel||'—'}</div>
+      </div>
+    </div>`).join('');
+  box.style.display = 'block';
+}
+
+function pickFname(el) {
+  document.getElementById('r_fname').value = el.dataset.fname;
+  document.getElementById('r_tel').value   = el.dataset.tel;
+  document.getElementById('fname-suggest').style.display = 'none';
+  _fnameSelectedIdx = -1;
+}
+
+function hideFnameSuggest() {
+  // delay เล็กน้อยเพื่อให้ mousedown ทำงานก่อน
+  setTimeout(() => {
+    document.getElementById('fname-suggest').style.display = 'none';
+    _fnameSelectedIdx = -1;
+  }, 150);
+}
+
+function onFnameKeydown(e) {
+  const box = document.getElementById('fname-suggest');
+  const items = box.querySelectorAll('.fname-item');
+  if (!items.length || box.style.display === 'none') return;
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    _fnameSelectedIdx = Math.min(_fnameSelectedIdx + 1, items.length - 1);
+    highlightFname(items);
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    _fnameSelectedIdx = Math.max(_fnameSelectedIdx - 1, 0);
+    highlightFname(items);
+  } else if (e.key === 'Enter' && _fnameSelectedIdx >= 0) {
+    e.preventDefault();
+    pickFname(items[_fnameSelectedIdx]);
+  } else if (e.key === 'Escape') {
+    box.style.display = 'none';
+  }
+}
+
+function highlightFname(items) {
+  items.forEach((el, i) => {
+    el.style.background = i === _fnameSelectedIdx ? 'var(--accent-light)' : '';
+  });
+  if (_fnameSelectedIdx >= 0) items[_fnameSelectedIdx].scrollIntoView({ block: 'nearest' });
+}
+// ────────────────────────────────────────────────────────
+
+function initRentForm() {
+  initWoodGrid();
+  const today = new Date().toISOString().slice(0,10);
+  document.getElementById('r_ddat').value = today;
+  document.getElementById('r_bdat').value = today;
+  document.getElementById('r_tdat').value = new Date().toTimeString().slice(0,5);
+  calcDays();
+}
+
+function countSundaysBetween(d1, d2) {
+  // นับวันอาทิตย์ที่คั่นกลาง (ไม่นับวันแรก ไม่นับวันสุดท้าย)
+  let count = 0;
+  const cur = new Date(d1);
+  cur.setDate(cur.getDate() + 1); // เริ่มจากวันถัดไป
+  while(cur < d2) {
+    if(cur.getDay() === 0) count++;
+    cur.setDate(cur.getDate() + 1);
+  }
+  return count;
+}
+
+function calcDays() {
+  const d1 = new Date(document.getElementById('r_ddat').value);
+  const d2 = new Date(document.getElementById('r_bdat').value);
+  if(!isNaN(d1)&&!isNaN(d2)) {
+    const tdat = document.getElementById('r_tdat').value || '';
+    const noSunday = document.getElementById('r_no_sunday')?.checked || false;
+    // ถ้าเวลาเช่า >= 15:00 → ไม่นับวันแรก แต่ยังนับวันสุดท้าย (diff + 1 - 1 = diff)
+    // ถ้าเวลาเช่า < 15:00 → นับทั้งวันแรกและวันสุดท้าย (diff + 1)
+    const after15 = tdat >= '15:00';
+    let diff = Math.round((d2-d1)/(1000*3600*24)) + (after15 ? 0 : 1);
+    if(noSunday) {
+      const sundays = countSundaysBetween(d1, d2);
+      diff = diff - sundays;
+    }
+    document.getElementById('r_ndat').value = diff>0?diff:1;
+  }
+  calcResult();
+}
+
+const WOOD_SIZES = [
+  {code:'M300',cm:300,label:'แบบคาน'},{code:'M280',cm:280,label:'แบบคาน'},{code:'M275',cm:275,label:'แบบคาน'},{code:'M270',cm:270,label:'แบบคาน'},
+  {code:'M265',cm:265,label:'แบบคาน'},{code:'M200',cm:200,label:'แบบคาน'},{code:'M120',cm:120,label:'แบบคาน'},{code:'M100',cm:100,label:'แบบคาน'},
+  {code:'M075',cm:75,label:'แบบคาน'},{code:'M050',cm:50,label:'แบบคาน'},{code:'M040',cm:40,label:'แบบคาน'}
+];
+
+// แบบเสา — คิดราคาต่อ "ต้น"
+const PILLAR_SIZES = [
+  {code:'P8-100',label:'เสา 8" 100ซม.',cm:100,inch:8, price3:40, priceDay:15},
+  {code:'P8-120',label:'เสา 8" 120ซม.',cm:120,inch:8, price3:40, priceDay:15},
+  {code:'P8-150',label:'เสา 8" 150ซม.',cm:150,inch:8, price3:50, priceDay:20},
+  {code:'P8-300',label:'เสา 8" 300ซม.',cm:300,inch:8, price3:100,priceDay:35},
+  {code:'P10',   label:'เสา 10" 300ซม.',cm:300,inch:10,price3:120,priceDay:40},
+];
+
+let popupCode = null;
+let popupQty = 1;
+
+function initWoodGrid() {
+  const grid = document.getElementById('wood-btn-grid');
+  if(!grid) return;
+  const beamBtns = WOOD_SIZES.map(s=>`
+    <button onclick="openWoodPopup('${s.code}')" style="
+      border:1.5px solid var(--border);border-radius:10px;background:var(--surface);
+      padding:10px 6px;cursor:pointer;transition:all .15s;text-align:center;font-family:'Sarabun',sans-serif;
+      display:flex;flex-direction:column;align-items:center;gap:2px;" id="wbtn-${s.code}"
+      onmouseover="this.style.borderColor='var(--accent)';this.style.background='var(--accent-light)'"
+      onmouseout="updateWoodBtnStyle('${s.code}')">
+      <span style="font-size:15px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:var(--accent);">${s.cm}</span>
+      <span style="font-size:11px;color:var(--text3);">ซม.</span>
+    </button>`).join('');
+  const pillarBtns = PILLAR_SIZES.map(s=>`
+    <button onclick="openWoodPopup('${s.code}')" style="
+      border:1.5px solid var(--border);border-radius:10px;background:var(--surface);
+      padding:10px 6px;cursor:pointer;transition:all .15s;text-align:center;font-family:'Sarabun',sans-serif;
+      display:flex;flex-direction:column;align-items:center;gap:2px;" id="wbtn-${s.code}"
+      onmouseover="this.style.borderColor='#7c3aed';this.style.background='#f5f3ff'"
+      onmouseout="updateWoodBtnStyle('${s.code}')">
+      <span style="font-size:13px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:#7c3aed;">${s.inch}"</span>
+      <span style="font-size:10px;color:var(--text3);">${s.cm?s.cm+'ซม.':'ทุกขนาด'}</span>
+    </button>`).join('');
+  grid.innerHTML =
+    `<div style="grid-column:1/-1;font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:-4px;">🪵 แบบคาน</div>` +
+    beamBtns +
+    `<div style="grid-column:1/-1;font-size:11px;font-weight:700;color:#7c3aed;text-transform:uppercase;letter-spacing:.5px;margin-top:6px;margin-bottom:-4px;">🏛 แบบเสา (ต้น)</div>` +
+    pillarBtns;
+  updateAllWoodBtns();
+}
+
+function updateWoodBtnStyle(code) {
+  const btn = document.getElementById('wbtn-'+code);
+  if(!btn) return;
+  const has = woodItems.find(w=>w.code===code);
+  const isPillar = PILLAR_SIZES.find(s=>s.code===code);
+  if(has) {
+    btn.style.borderColor = isPillar ? '#7c3aed' : 'var(--accent)';
+    btn.style.background = isPillar ? '#f5f3ff' : 'var(--accent-light)';
+  } else {
+    btn.style.borderColor='var(--border)';
+    btn.style.background='var(--surface)';
+  }
+}
+
+function updateAllWoodBtns() {
+  WOOD_SIZES.forEach(s=>updateWoodBtnStyle(s.code));
+  PILLAR_SIZES.forEach(s=>updateWoodBtnStyle(s.code));
+}
+
+function openWoodPopup(code) {
+  // กันไม่ให้เปิด popup เมื่อสต็อกหมด
+  const s = getStock(); const rented = calcRented();
+  if(s[code] !== undefined) {
+    const avail = Math.max(0, (s[code]||0) - (rented[code]||0));
+    const existing = woodItems.find(w=>w.code===code);
+    const realAvail = avail + (existing?existing.count:0);
+    // P8-300: ถ้า P8 หมดแต่ P10 ยังมี ให้เปิด popup ได้
+    if(realAvail <= 0 && code === 'P8-300') {
+      const p10Avail = Math.max(0, (s['P10']||0) - (rented['P10']||0));
+      const existingP10 = woodItems.find(w=>w.code==='P10');
+      const realP10 = p10Avail + (existingP10?existingP10.count:0);
+      if(realP10 <= 0) { showToast('❌ สต็อกหมด ไม่สามารถเพิ่มรายการนี้ได้ (เสา 8" และ 10" หมดแล้ว)'); return; }
+    } else if(realAvail <= 0) {
+      showToast('❌ สต็อกหมด ไม่สามารถเพิ่มรายการนี้ได้'); return;
+    }
+  }
+  popupCode = code;
+  const pillar = PILLAR_SIZES.find(s=>s.code===code);
+  const cm = pillar ? pillar.cm : parseInt(code.replace('M',''));
+  const existing = woodItems.find(w=>w.code===code);
+  popupQty = existing ? existing.count : 1;
+  if(pillar) {
+    document.getElementById('wood-popup-title').textContent = `🏛 ${pillar.label}`;
+    const sp = getStock(); const rentedp = calcRented();
+    const availp = sp[code]!==undefined ? sp[code]-(rentedp[code]||0)+(existing?existing.count:0) : null;
+    // P8-300: แสดงสต็อกรวม P10 ด้วย
+    let availTextp = '';
+    if(code === 'P8-300' && sp['P10'] !== undefined) {
+      const p10a = Math.max(0, (sp['P10']||0) - (rentedp['P10']||0) + (woodItems.find(w=>w.code==='P10')?.count||0));
+      const totalA = Math.max(0, availp||0) + p10a;
+      availTextp = ` | เสา 8": ${Math.max(0,availp||0)} + เสา 10": ${p10a} = รวม ${totalA} ต้น`;
+    } else {
+      availTextp = availp!==null ? ` | คงเหลือ: ${Math.max(0,availp)} ต้น` : '';
+    }
+    document.getElementById('wood-popup-sub').textContent = existing
+      ? `มีอยู่แล้ว ${existing.count} ต้น — แก้ไขจำนวนได้เลย${availTextp}`
+      : `กำหนดจำนวนต้น (≤3วัน: ${pillar.price3} บ./ต้น | เกิน: ${pillar.priceDay} บ./ต้น/วัน${availTextp})`;
+    document.getElementById('wood-popup-qty').labels && (document.querySelector('label[for="wood-popup-qty"]') || {}).textContent;
+    const lbl = document.querySelector('#wood-popup [style*="จำนวน"]') || document.querySelector('.modal label');
+    document.querySelectorAll('.modal label').forEach(l=>{ if(l.textContent.includes('แผ่น')) l.textContent='จำนวน (ต้น)'; });
+  } else {
+    document.getElementById('wood-popup-title').textContent = `ไม้แบบ ${cm} ซม.`;
+    const s2 = getStock(); const rented2 = calcRented();
+    const avail2 = s2[code]!==undefined ? s2[code]-(rented2[code]||0)+(existing?existing.count:0) : null;
+    const availText2 = avail2!==null ? ` (คงเหลือ: ${Math.max(0,avail2)} แผ่น)` : '';
+    document.getElementById('wood-popup-sub').textContent = existing
+      ? `มีอยู่แล้ว ${existing.count} แผ่น — แก้ไขจำนวนได้เลย${availText2}`
+      : `กำหนดจำนวนแผ่น${availText2}`;
+    document.querySelectorAll('.modal label').forEach(l=>{ if(l.textContent.includes('ต้น')||l.textContent.includes('แผ่น')) l.textContent='จำนวน (แผ่น)'; });
+  }
+  // ตั้ง max จากสต็อกคงเหลือ
+  const qtyEl = document.getElementById('wood-popup-qty');
+  const sMax = getStock(); const rentedMax = calcRented();
+  const existingForMax = woodItems.find(w=>w.code===code);
+  if(sMax[code] !== undefined) {
+    let maxAvail = Math.max(0, sMax[code] - (rentedMax[code]||0) + (existingForMax?existingForMax.count:0));
+    // P8-300: max รวม P10 ด้วย
+    if(code === 'P8-300' && sMax['P10'] !== undefined) {
+      const existingP10ForMax = woodItems.find(w=>w.code==='P10');
+      const maxP10 = Math.max(0, sMax['P10'] - (rentedMax['P10']||0) + (existingP10ForMax?existingP10ForMax.count:0));
+      maxAvail = maxAvail + maxP10;
+    }
+    qtyEl.max = maxAvail;
+    qtyEl.min = 1;
+  } else {
+    qtyEl.removeAttribute('max');
+    qtyEl.min = 1;
+  }
+  qtyEl.value = popupQty;
+  setTimeout(()=>{qtyEl.select();},50);
+  document.getElementById('wood-popup').classList.add('open');
+}
+
+
+
+function closeWoodPopup() {
+  popupCode = null;
+  document.getElementById('wood-popup').classList.remove('open');
+}
+
+function confirmWoodQty() {
+  if(!popupCode) return;
+  const qtyVal = parseInt(document.getElementById('wood-popup-qty').value)||1;
+  popupQty = Math.max(1, qtyVal);
+
+  // ตรวจสอบสต็อก
+  const sChk = getStock(); const rentedChk = calcRented();
+  const existingChk = woodItems.find(w=>w.code===popupCode);
+  if(sChk[popupCode] !== undefined) {
+    const maxAvail = Math.max(0, sChk[popupCode] - (rentedChk[popupCode]||0) + (existingChk?existingChk.count:0));
+    if(popupQty > maxAvail) {
+      // — กรณีพิเศษ: เสา 8" (P8-300) ไม่พอ → ยืมจาก P10 มาเสริม โดยคิดราคาเท่า P8-300 —
+      if(popupCode === 'P8-300') {
+        const existingP10 = woodItems.find(w=>w.code==='P10');
+        const p10MaxAvail = Math.max(0, (sChk['P10']||0) - (rentedChk['P10']||0) + (existingP10?existingP10.count:0));
+        const totalAvail = maxAvail + p10MaxAvail;
+        if(popupQty > totalAvail) {
+          showToast(`⚠️ สต็อกไม่พอ — เสา 8" เหลือ ${maxAvail} + เสา 10" เหลือ ${p10MaxAvail} = รวม ${totalAvail} ต้น`);
+          document.getElementById('wood-popup-qty').value = totalAvail;
+          document.getElementById('wood-popup-qty').style.borderColor = '#ef4444';
+          setTimeout(()=>{ document.getElementById('wood-popup-qty').style.borderColor=''; }, 1500);
+          return;
+        }
+        // จำนวนที่ดึงจาก P10
+        const fromP10 = popupQty - maxAvail;
+        const fromP8 = maxAvail;
+
+        // อัปเดต P8-300
+        const p8Pillar = PILLAR_SIZES.find(s=>s.code==='P8-300');
+        const idxP8 = woodItems.findIndex(w=>w.code==='P8-300');
+        if(fromP8 > 0) {
+          if(idxP8>=0) woodItems[idxP8].count = fromP8;
+          else woodItems.push({ code:'P8-300', cm:300, count:fromP8, label:'เสา 8\" 300ซม.', isPillar:true, pillarData:p8Pillar });
+        } else {
+          if(idxP8>=0) woodItems.splice(idxP8,1);
+        }
+
+        // อัปเดต P10 (คิดราคาเท่า P8-300 โดยใส่ pillarData ของ P8-300)
+        const p10Pillar = PILLAR_SIZES.find(s=>s.code==='P10');
+        const p10PillarAsP8 = { ...p10Pillar, price3:100, priceDay:35, label:'เสา 10\" (ราคาเท่าเสา 8\") 300ซม.' };
+        const idxP10 = woodItems.findIndex(w=>w.code==='P10');
+        if(idxP10>=0) {
+          woodItems[idxP10].count = fromP10;
+          woodItems[idxP10].pillarData = p10PillarAsP8;
+          woodItems[idxP10].label = p10PillarAsP8.label;
+        } else {
+          woodItems.push({ code:'P10', cm:300, count:fromP10, label:p10PillarAsP8.label, isPillar:true, pillarData:p10PillarAsP8 });
+        }
+
+        showToast(`✅ เสา 8" ${fromP8} ต้น + ยืมเสา 10" ${fromP10} ต้น (คิดราคาเท่าเสา 8")`);
+        closeWoodPopup();
+        renderWoodList();
+        calcResult();
+        return;
+      }
+      const unit = PILLAR_SIZES.find(s=>s.code===popupCode) ? 'ต้น' : 'แผ่น';
+      showToast(`⚠️ สต็อกไม่พอ — คงเหลือเพียง ${maxAvail} ${unit}`);
+      document.getElementById('wood-popup-qty').value = maxAvail;
+      document.getElementById('wood-popup-qty').style.borderColor = '#ef4444';
+      setTimeout(()=>{ document.getElementById('wood-popup-qty').style.borderColor=''; }, 1500);
+      return;
+    }
+  }
+
+  const pillar = PILLAR_SIZES.find(s=>s.code===popupCode);
+  const cm = pillar ? pillar.cm : parseInt(popupCode.replace('M',''));
+  const idx = woodItems.findIndex(w=>w.code===popupCode);
+  const woodSize = WOOD_SIZES.find(s=>s.code===popupCode);
+  if(idx>=0) woodItems[idx].count = popupQty;
+  else woodItems.push({
+    code:popupCode, cm, count:popupQty,
+    label: woodSize?.label||null,
+    isPillar: !!pillar,
+    pillarData: pillar||null
+  });
+  closeWoodPopup();
+  renderWoodList();
+  calcResult();
+}
+
+function removeWood(i) { woodItems.splice(i,1); updateAllWoodBtns(); renderWoodList(); calcResult(); }
+
+function renderWoodList() {
+  const el = document.getElementById('wood-list');
+  const empty = document.getElementById('wood-empty');
+  if(!woodItems.length) { empty.style.display=''; el.innerHTML=''; updateAllWoodBtns(); return; }
+  empty.style.display='none';
+  el.innerHTML = woodItems.map((w,i)=>{
+    if(w.isPillar) {
+      return `<div class="wood-row">
+        <span class="wood-pill" style="cursor:pointer;background:#f5f3ff;color:#7c3aed;" onclick="openWoodPopup('${w.code}')">แบบเสา</span>
+        <span class="wood-count">${w.pillarData.label} × <strong>${w.count}</strong> ต้น</span>
+        <span class="wood-meter" style="color:#7c3aed;">≤3วัน:${w.pillarData.price3}฿/ต้น</span>
+        <button class="wood-rm" onclick="removeWood(${i})">✕</button>
+      </div>`;
+    }
+    return `<div class="wood-row">
+      <span class="wood-pill" style="cursor:pointer;" onclick="openWoodPopup('${w.code}')">แบบคาน</span>
+      <span class="wood-count">ยาว ${w.cm} ซม. × <strong>${w.count}</strong> แผ่น</span>
+      <span class="wood-meter">${(w.cm*w.count/100).toFixed(2)} ม.</span>
+      <button class="wood-rm" onclick="removeWood(${i})">✕</button>
+    </div>`;
+  }).join('');
+  updateAllWoodBtns();
+}
+
+function calcResult() {
+  const ndat = parseInt(document.getElementById('r_ndat').value)||1;
+  const addsum = parseInt(document.getElementById('r_addsum').value)||0;
+  const addnamu = parseInt(document.getElementById('r_addnamu').value)||0;
+  const addkan = parseInt(document.getElementById('r_addkan').value)||0;
+  const addother = parseInt(document.getElementById('r_addother').value)||0;
+  const addotherlabel = document.getElementById('r_addother_label').value.trim() || 'อื่นๆ';
+  const hasExtra = addsum||addnamu||addkan||addother;
+  if(!woodItems.length && !hasExtra) { document.getElementById('result-wrap').style.display='none'; return; }
+
+  // แบบคาน
+  let sqcm=0;
+  woodItems.filter(w=>!w.isPillar).forEach(w=>{ sqcm+=w.cm*w.count; });
+  const sumM = (sqcm/2)/100;
+  const beamCost = woodItems.filter(w=>!w.isPillar).length
+    ? (ndat>3 ? sumM*10*ndat : sumM*30) : 0;
+
+  // แบบเสา — คิดต้น
+  let pillarCost = 0;
+  const pillarLines = [];
+  woodItems.filter(w=>w.isPillar).forEach(w=>{
+    const p = w.pillarData;
+    const cost = ndat>3 ? w.count*p.priceDay*ndat : w.count*p.price3;
+    pillarCost += cost;
+    if(ndat>3) pillarLines.push(`${p.label} ${w.count} ต้น × ${ndat} วัน × ${p.priceDay} บ. = ${fmtB(cost)} บาท`);
+    else pillarLines.push(`${p.label} ${w.count} ต้น × ${p.price3} บ. (≤3วัน) = ${fmtB(cost)} บาท`);
+  });
+
+  const kanCost = addkan*100;
+  const btotal = beamCost+pillarCost+addsum+addnamu+kanCost+addother;
+  let h='';
+  if(woodItems.filter(w=>!w.isPillar).length) {
+    h+=`<div class="rrow"><span>ไม้แบบคานรวม</span><strong>${sumM.toFixed(2)} เมตร</strong></div>`;
+    if(ndat>3) h+=`<div class="rrow"><span>ค่าแบบคาน (${sumM.toFixed(2)} ม. × ${ndat} วัน × 10 บ.)</span><strong>${beamCost % 1 === 0 ? beamCost.toFixed(0) : beamCost.toFixed(2)} บาท</strong></div>`;
+    else h+=`<div class="rrow"><span>ค่าแบบคาน (≤3 วัน คิด ${sumM.toFixed(2)} × 30)</span><strong>${beamCost % 1 === 0 ? beamCost.toFixed(0) : beamCost.toFixed(2)} บาท</strong></div>`;
+  }
+  pillarLines.forEach(ln=>{
+    h+=`<div class="rrow"><span style="color:#c4b5fd;">${ln.split('=')[0].trim()}</span><strong>${ln.split('=')[1].trim()}</strong></div>`;
+  });
+  if(addsum) h+=`<div class="rrow"><span>ค่าขนส่ง</span><strong>${addsum} บาท</strong></div>`;
+  if(addnamu) h+=`<div class="rrow"><span>ค่าไม้ยูคา</span><strong>${addnamu} บาท</strong></div>`;
+  if(kanCost) h+=`<div class="rrow"><span>ท้องคาน (${addkan} อัน)</span><strong>${kanCost} บาท</strong></div>`;
+  if(addother) h+=`<div class="rrow"><span>${addotherlabel}</span><strong>${addother} บาท</strong></div>`;
+  h+=`<div class="total-row"><span style="color:rgba(255,255,255,0.6);font-size:14px;">รวมทั้งหมด</span><span class="total-val">${btotal % 1 === 0 ? btotal.toFixed(0) : btotal.toFixed(2)} บาท</span></div>`;
+  document.getElementById('result-content').innerHTML=h;
+  document.getElementById('result-wrap').style.display='';
+}
+
+async function saveRent() {
+  const fname = document.getElementById('r_fname').value.trim();
+  if(!fname) { showToast('⚠️ กรุณากรอกชื่อผู้เช่า'); return; }
+  const ndat = parseInt(document.getElementById('r_ndat').value)||1;
+  const addsum = parseInt(document.getElementById('r_addsum').value)||0;
+  const addnamu = parseInt(document.getElementById('r_addnamu').value)||0;
+  const addkan = parseInt(document.getElementById('r_addkan').value)||0;
+  const addother = parseInt(document.getElementById('r_addother').value)||0;
+  const addotherlabel = document.getElementById('r_addother_label').value.trim() || 'อื่นๆ';
+  let sqcm2 = 0;
+  woodItems.filter(w=>!w.isPillar).forEach(w=>{ sqcm2 += w.cm * w.count; });
+  const sumM = parseFloat(((sqcm2/2)/100).toFixed(3));
+  const beamCost = woodItems.filter(w=>!w.isPillar).length ? (ndat>3 ? sumM*10*ndat : sumM*30) : 0;
+
+  let pillarCost = 0;
+  woodItems.filter(w=>w.isPillar).forEach(w=>{
+    const p = w.pillarData;
+    pillarCost += ndat>3 ? w.count*p.priceDay*ndat : w.count*p.price3;
+  });
+
+  const btotal = parseFloat((beamCost+pillarCost+addsum+addnamu+(addkan*100)+addother).toFixed(2));
+  const rec = {
+    id: genId(), billNo: genBillNo(), status:'active', fname,
+    tel: document.getElementById('r_tel').value,
+    ddat: document.getElementById('r_ddat').value,
+    tdat: document.getElementById('r_tdat').value,
+    bdat: document.getElementById('r_bdat').value,
+    bdat_end: document.getElementById('r_bdat').value,
+    ndat, noSun: document.getElementById('r_no_sunday')?.checked||false,
+    woodItems:[...woodItems], sumM, addsum, addnamu, addkan, addother, addotherlabel, btotal,
+    returnDate:null, returnTime:null, createdAt: new Date().toISOString().replace('T',' ').slice(0,19)
+  };
+
+  // ตรวจสต็อก
+  const insuf = checkStockAvail(woodItems);
+  if(insuf.length) {
+    showToast('⚠️ สต็อกไม่พอ: ' + insuf[0]);
+    return;
+  }
+  try {
+    showToast('⏳ กำลังบันทึก...');
+    await apiSaveRent(rec);
+    clearRentForm();
+    showToast('✅ บันทึกรายการเช่าสำเร็จ!');
+    openPrintModal(rec);
+    await fetchAllRentals(); // รีเฟรช cache
+    updateWoodBtnBadges();
+  } catch(e) {
+    showToast('❌ ' + e.message);
+  }
+}
+
+function clearRentForm() {
+  woodItems=[]; renderWoodList();
+  ['r_fname','r_tel'].forEach(id=>document.getElementById(id).value='');
+  ['r_addsum','r_addnamu','r_addkan','r_addother'].forEach(id=>document.getElementById(id).value='0');
+  document.getElementById('r_addother_label').value='';
+  document.getElementById('result-wrap').style.display='none';
+  const noSunEl = document.getElementById('r_no_sunday'); if(noSunEl) noSunEl.checked = false;
+  initRentForm();
+}
+
+// PRINT
+function openPrintModal(rec) {
+  const ms=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  function fmt(d){if(!d)return'—';const[y,m,dd]=d.split('-');return`${parseInt(dd)} ${ms[parseInt(m)-1]} ${parseInt(y)+543}`;}
+  const woodRows = (rec.woodItems||[]).map(w=>{
+    if(w.isPillar) {
+      return `<tr>
+        <td style="padding:1px 2px;">${w.pillarData.label}</td>
+        <td style="padding:1px 2px;text-align:center;">${w.count} ต้น</td>
+        <td style="padding:1px 2px;text-align:right;">—</td>
+      </tr>`;
+    }
+    return `<tr>
+      <td style="padding:1px 2px;">${w.cm} ซม.</td>
+      <td style="padding:1px 2px;text-align:center;">${w.count} แผ่น</td>
+      <td style="padding:1px 2px;text-align:right;">${(w.cm*w.count/100).toFixed(2)} ม.</td>
+    </tr>`;
+  }).join('');
+
+  // แบบคาน
+  let sqcm2=0; (rec.woodItems||[]).filter(w=>!w.isPillar).forEach(w=>{sqcm2+=w.cm*w.count;});
+  const sumM2=(sqcm2/2)/100;
+  const beamCost2 = (rec.woodItems||[]).filter(w=>!w.isPillar).length ? (rec.ndat>3?sumM2*10*rec.ndat:sumM2*30) : 0;
+  const beamLabel2 = rec.ndat>3?`${sumM2.toFixed(2)} ม. × ${rec.ndat} วัน × 10 บ.`:`${sumM2.toFixed(2)} ม. × 30 (≤3วัน)`;
+
+  // แบบเสา rows
+  let pillarExtraRows='';
+  (rec.woodItems||[]).filter(w=>w.isPillar).forEach(w=>{
+    const p=w.pillarData;
+    const cost=rec.ndat>3?w.count*p.priceDay*rec.ndat:w.count*p.price3;
+    const lbl=rec.ndat>3?`${p.label} ${w.count}ต้น × ${rec.ndat}วัน × ${p.priceDay}บ.`:`${p.label} ${w.count}ต้น × ${p.price3}บ. (≤3วัน)`;
+    pillarExtraRows+=`<tr><td style="padding:1px 2px;">${lbl}</td><td style="text-align:right;">${fmtB(cost)} บ.</td></tr>`;
+  });
+  const extraRows = [
+    rec.addsum ? `<tr><td>ค่าขนส่ง</td><td style="text-align:right;">${fmtB(rec.addsum)} บ.</td></tr>` : '',
+    rec.addnamu ? `<tr><td>ค่าไม้ยูคา</td><td style="text-align:right;">${fmtB(rec.addnamu)} บ.</td></tr>` : '',
+    rec.addkan ? `<tr><td>ท้องคาน (${rec.addkan} อัน)</td><td style="text-align:right;">${rec.addkan*100} บ.</td></tr>` : '',
+    rec.addother ? `<tr><td>${rec.addotherlabel||'อื่นๆ'}</td><td style="text-align:right;">${fmtB(rec.addother)} บ.</td></tr>` : '',
+  ].filter(Boolean).join('');
+  const html = `
+    ${buildReceiptHeader('ใบเสร็จรับเงิน')}
+    <table style="width:100%;font-size:10px;margin-bottom:6px;">
+      <tr><td style="color:#333;width:90px;white-space:nowrap;">ชื่อผู้เช่า</td><td><b>${rec.fname}</b></td></tr>
+      ${rec.tel?`<tr><td style="color:#333;white-space:nowrap;">โทรศัพท์</td><td>${rec.tel}</td></tr>`:''}
+      ${rec.billNo?`<tr><td style="color:#333;white-space:nowrap;">เลขที่บิล</td><td><b>${rec.billNo}</b></td></tr>`:''}
+      <tr><td style="color:#333;white-space:nowrap;">วันที่เช่า</td><td>${fmt(rec.ddat)} ${rec.tdat||''}</td></tr>
+      <tr><td style="color:#333;white-space:nowrap;">กำหนดคืน</td><td><b>${fmt(rec.bdat)}</b> (${rec.ndat} วัน)</td></tr>
+    </table>
+    <div style="border-top:1px dashed #000;margin-bottom:4px;padding-top:4px;font-size:10px;font-weight:700;">รายการไม้แบบ</div>
+    <table style="width:100%;font-size:10px;border-collapse:collapse;margin-bottom:6px;">
+      <thead><tr style="border-bottom:1px solid #000;">
+        <th style="text-align:left;padding:1px 2px;">ขนาด</th>
+        <th style="text-align:center;padding:1px 2px;">จำนวน</th>
+        <th style="text-align:right;padding:1px 2px;">เมตร</th>
+      </tr></thead>
+      <tbody>${woodRows}</tbody>
+      <tfoot><tr style="border-top:1px solid #000;font-weight:700;">
+        <td colspan="2" style="padding:1px 2px;">รวม</td>
+        <td style="padding:1px 2px;text-align:right;">${rec.sumM} ม.</td>
+      </tfoot>
+    </table>
+    <div style="border-top:1px dashed #000;padding-top:4px;">
+      <table style="width:100%;font-size:10px;">
+        ${beamCost2>0?`<tr><td>ค่าแบบคาน (${beamLabel2})</td><td style="text-align:right;">${fmtB(beamCost2)} บ.</td></tr>`:''}
+        ${pillarExtraRows}
+        ${extraRows}
+        <tr style="border-top:1px solid #000;font-size:12px;font-weight:700;">
+          <td style="padding-top:3px;">รวมทั้งหมด</td>
+          <td style="padding-top:3px;text-align:right;">${fmtB(rec.btotal)} บาท</td>
+        </tr>
+      </table>
+    </div>
+    <div style="text-align:center;margin-top:8px;padding-top:6px;border-top:1px dashed #000;font-size:10px;">
+      ขอบคุณที่ใช้บริการ
+    </div>`;
+  document.getElementById('receipt-preview').innerHTML = html;
+  document.getElementById('print-modal').classList.add('open');
+}
+
+function closePrintModal() {
+  document.getElementById('print-modal').classList.remove('open');
+}
+
+function doPrint() {
+  const content = document.getElementById('receipt-preview').innerHTML;
+  const w = window.open('','_blank','width=595,height=842');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8">
+    <title>ใบเสร็จ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      * { box-sizing:border-box; margin:0; padding:0; }
+      body { font-family:'Sarabun',sans-serif; font-size:14px; color:#000; display:flex; justify-content:center; }
+      #wrap { width:148mm; padding:10px 14px; }
+      table { width:100%; border-collapse:collapse; }
+      td, th { font-size:13px; padding:3px 5px; }
+      @media print {
+        html, body { margin:0; padding:0; }
+        body { display:flex; justify-content:center; }
+        #wrap { width:148mm; padding:10px 14px; }
+        @page { margin:8mm; size:A5 portrait; }
+      }
+    </style>
+    </head><body><div id="wrap">${content}</div><script>window.onload=function(){window.print();}<\/script></body></html>`);
+  w.document.close();
+}
+
+// RETURNS
+function searchRenter() {
+  const q = (document.getElementById('ret_search')?.value||'').trim().toLowerCase();
+  const data = getData().filter(r=>r.status==='active');
+  const res = q ? data.filter(r=>r.fname.toLowerCase().includes(q)||(r.tel||'').includes(q)) : data;
+  const c = document.getElementById('ret_results');
+  if(!res.length) { c.innerHTML=`<div class="empty-state"><div class="eico">🔍</div><p>${q?'ไม่พบรายการ':'ไม่มีรายการที่กำลังเช่าอยู่'}</p></div>`; return; }
+  c.innerHTML = res.map(r=>`
+    <div class="record-card" onclick="selectReturn('${r.id}')">
+      <div class="rec-avatar">${r.fname.slice(0,2).toUpperCase()}</div>
+      <div><div class="rec-name">${r.fname}</div><div class="rec-info">📞 ${r.tel||'—'} | 📅 เช่า ${fmtDate(r.ddat)} | ${r.ndat} วัน${r.noSun?' 🚫อา.':''} | 🪵 ${r.sumM} ม.</div></div>
+      <div class="rec-price">${fmtB(r.btotal)} ฿</div>
+    </div>`).join('');
+}
+
+function calcRentCost(items, ndat) {
+  // แบบคาน
+  let sqcm=0; (items||[]).filter(w=>!w.isPillar).forEach(w=>{sqcm+=w.cm*w.count;});
+  const sumM=(sqcm/2)/100;
+  const beamCost=(items||[]).filter(w=>!w.isPillar).length?(ndat>3?sumM*10*ndat:sumM*30):0;
+  // แบบเสา
+  let pillarCost=0;
+  (items||[]).filter(w=>w.isPillar).forEach(w=>{
+    const p=w.pillarData;
+    pillarCost+=ndat>3?w.count*p.priceDay*ndat:w.count*p.price3;
+  });
+  return {sumM, beamCost, pillarCost, total:beamCost+pillarCost};
+}
+
+function calcLatePenalty(items, lateDays) {
+  // ค่าปรับคืนช้า: แบบคาน = sumM × lateDays × 10, แบบเสา = count × priceDay × lateDays
+  let sqcm=0; (items||[]).filter(w=>!w.isPillar).forEach(w=>{sqcm+=w.cm*w.count;});
+  const sumM=(sqcm/2)/100;
+  const beamFine=sumM*lateDays*10;
+  let pillarFine=0;
+  (items||[]).filter(w=>w.isPillar).forEach(w=>{
+    pillarFine+=w.count*w.pillarData.priceDay*lateDays;
+  });
+  return {beamFine, pillarFine, total:beamFine+pillarFine, sumM};
+}
+
+function selectReturn(id) {
+  selReturnId=id;
+  const r = getData().find(x=>x.id===id); if(!r) return;
+  document.getElementById('ret_date').value=new Date().toISOString().slice(0,10);
+  document.getElementById('ret_time').value=new Date().toTimeString().slice(0,5);
+
+  document.getElementById('ret_damage_fine').value = '0';
+  document.getElementById('ret_damage_note').value = '';
+  const woodRows=(r.woodItems||[]).map(w=>{
+    if(w.isPillar) return `<tr>
+      <td style="padding:4px 10px;color:#7c3aed;font-weight:600;">🏛 ${w.pillarData.label}</td>
+      <td style="padding:4px 10px;text-align:center;">${w.count} ต้น</td>
+      <td style="padding:4px 10px;text-align:right;color:#7c3aed;">—</td></tr>`;
+    return `<tr>
+      <td style="padding:4px 10px;">${w.label||(WOOD_SIZES.find(s=>s.code===w.code)||{}).label||w.code} (${w.cm} ซม.)</td>
+      <td style="padding:4px 10px;text-align:center;">${w.count} แผ่น</td>
+      <td style="padding:4px 10px;text-align:right;font-family:'IBM Plex Mono',monospace;">${(w.cm*w.count/100).toFixed(2)} ม.</td></tr>`;
+  }).join('');
+
+  const {sumM, beamCost, pillarCost} = calcRentCost(r.woodItems, r.ndat);
+  const beamLabel=r.ndat>3?`${sumM.toFixed(2)} ม. × ${r.ndat} วัน × 10 บ.`:`${sumM.toFixed(2)} ม. × 30 (≤3 วัน)`;
+  // คำนวณ btotal จริงจาก woodItems (ไม่ใช้ค่าเก่าจาก DB ที่อาจถูก round)
+  const realBtotal = beamCost + pillarCost + (r.addsum||0) + (r.addnamu||0) + ((r.addkan||0)*100) + (r.addother||0);
+  // auto-fill เศษสตางค์ลงช่องส่วนลด
+  const frac = parseFloat((realBtotal % 1).toFixed(2));
+  document.getElementById('ret_discount').value = frac > 0 ? frac : 0;
+
+  // แถวค่าใช้จ่ายแบบเสา
+  let pillarCostRows='';
+  (r.woodItems||[]).filter(w=>w.isPillar).forEach(w=>{
+    const p=w.pillarData;
+    const cost=r.ndat>3?w.count*p.priceDay*r.ndat:w.count*p.price3;
+    const lbl=r.ndat>3?`${p.label} ${w.count}ต้น × ${r.ndat}วัน × ${p.priceDay}บ.`:`${p.label} ${w.count}ต้น × ${p.price3}บ. (≤3วัน)`;
+    pillarCostRows+=`<li style="padding:4px 0;border-bottom:1px solid #f5f3f0;">🏛 ${lbl}: <strong style="color:#7c3aed;">${fmtB(cost)} บาท</strong></li>`;
+  });
+
+  const extras=[
+    r.addsum?`<li style="padding:3px 0;">🚛 ค่าขนส่ง: <strong>${fmtB(r.addsum)} บาท</strong></li>`:'',
+    r.addnamu?`<li style="padding:3px 0;">🌳 ค่าไม้ยูคา: <strong>${fmtB(r.addnamu)} บาท</strong></li>`:'',
+    r.addkan?`<li style="padding:3px 0;">🔧 ท้องคาน: <strong>${r.addkan} อัน = ${r.addkan*100} บาท</strong></li>`:'',
+    r.addother?`<li style="padding:3px 0;">➕ ${r.addotherlabel||'อื่นๆ'}: <strong>${fmtB(r.addother)} บาท</strong></li>`:''
+  ].filter(Boolean).join('');
+
+  const footerRow=sumM>0?`<td style="padding:6px 10px;text-align:right;font-weight:700;font-family:'IBM Plex Mono',monospace;">${sumM.toFixed(2)} ม.</td>`:`<td style="padding:6px 10px;text-align:right;">—</td>`;
+
+  document.getElementById('ret_info').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+      <div><div style="font-size:17px;font-weight:700;">👤 ${r.fname}</div><div style="color:var(--text3);font-size:13px;margin-top:2px;">📞 ${r.tel||'—'}</div></div>
+      <div style="text-align:right;"><div style="font-size:12px;color:var(--text3);">📅 วันที่เช่า</div><div style="font-weight:600;font-size:14px;">${fmtDate(r.ddat)} ${r.tdat||''}</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+      <div style="background:#fff;border-radius:8px;padding:8px 12px;border:1px solid var(--border);">
+        <div style="font-size:11px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px;">จำนวนวันยืม</div>
+        <div style="font-size:22px;font-weight:700;font-family:'IBM Plex Mono',monospace;">${r.ndat} <span style="font-size:13px;font-family:'Sarabun',sans-serif;font-weight:400;">วัน</span></div>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:8px 12px;border:1px solid #fcd5c8;">
+        <div style="font-size:11px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px;">กำหนดคืน</div>
+        <div style="font-size:16px;font-weight:700;color:var(--accent2);">${fmtDate(r.bdat)}</div>
+      </div>
+    </div>
+    <div style="margin-bottom:12px;">
+      <div style="font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;">🪵 รายการไม้แบบ</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:8px;overflow:hidden;border:1px solid var(--border);">
+        <thead><tr style="background:var(--surface);">
+          <th style="padding:6px 10px;text-align:left;font-size:11px;color:var(--text2);font-weight:600;">รหัส/ขนาด</th>
+          <th style="padding:6px 10px;text-align:center;font-size:11px;color:var(--text2);font-weight:600;">จำนวน</th>
+          <th style="padding:6px 10px;text-align:right;font-size:11px;color:var(--text2);font-weight:600;">เมตร</th>
+        </tr></thead>
+        <tbody>${woodRows}</tbody>
+        ${sumM>0?`<tfoot><tr style="border-top:2px solid var(--border);background:var(--surface);">
+          <td colspan="2" style="padding:6px 10px;font-weight:600;font-size:13px;">รวมแบบคาน</td>
+          ${footerRow}</tr></tfoot>`:''}
+      </table>
+    </div>
+    <ul style="list-style:none;font-size:13px;color:var(--text2);background:#fff;border-radius:8px;border:1px solid var(--border);padding:8px 14px;margin:0;">
+      ${beamCost>0?`<li style="padding:4px 0;border-bottom:1px solid #f5f3f0;">🪵 ค่าแบบคาน: <strong>${fmtB(beamCost)} บาท</strong> <span style="color:var(--text3);font-size:12px;">(${beamLabel})</span></li>`:''}
+      ${pillarCostRows}
+      ${extras}
+      <li style="padding:6px 0;font-size:15px;border-top:1px solid #f5f3f0;margin-top:4px;">💰 ค่าเช่ารวม: <strong style="color:var(--accent2);">${fmtB(realBtotal)} บาท</strong></li>
+    </ul>`;
+  document.getElementById('ret_form_area').style.display='';
+  document.getElementById('late_fee_box').style.display='none';
+  document.getElementById('ret_form_area').scrollIntoView({behavior:'smooth'});
+  calcLateFee();
+}
+
+function calcLateFee() {
+  if(!selReturnId) return;
+  const r = getData().find(x=>x.id===selReturnId); if(!r) return;
+  const retDateVal = document.getElementById('ret_date').value;
+  if(!retDateVal) return;
+  const bdat = new Date(r.bdat);
+  const retDate = new Date(retDateVal);
+  const lateDays = Math.max(0, Math.round((retDate-bdat)/(1000*3600*24)));
+  const damageFine = parseFloat(document.getElementById('ret_damage_fine').value)||0;
+  const discount   = parseFloat(document.getElementById('ret_discount').value)||0;
+  const box = document.getElementById('late_fee_box');
+  const {beamCost:_bc, pillarCost:_pc} = calcRentCost(r.woodItems, r.ndat);
+  const _realBtotal = _bc + _pc + (r.addsum||0) + (r.addnamu||0) + ((r.addkan||0)*100) + (r.addother||0);
+  if(lateDays > 0 || damageFine > 0 || discount > 0) {
+    const {beamFine, pillarFine, total:lateFinePure, sumM} = calcLatePenalty(r.woodItems, lateDays);
+    const finalTotal = Math.max(0, _realBtotal + lateFinePure + damageFine - discount);
+    let detail='';
+    if(lateDays > 0) {
+      if(beamFine>0) detail+=`🪵 แบบคาน: ${sumM.toFixed(2)} ม. × ${lateDays} วัน × 10 บ. = <strong>${fmtB(beamFine)} บาท</strong><br>`;
+      (r.woodItems||[]).filter(w=>w.isPillar).forEach(w=>{
+        const f=w.count*w.pillarData.priceDay*lateDays;
+        detail+=`🏛 ${w.pillarData.label} ${w.count}ต้น × ${lateDays} วัน × ${w.pillarData.priceDay} บ. = <strong>${fmtB(f)} บาท</strong><br>`;
+      });
+    }
+    // คำนวณค่าแบบคาน (เพื่อแสดงในกล่อง)
+    const {sumM:boxSumM, beamCost:boxBeamCost, pillarCost:boxPillarCost} = calcRentCost(r.woodItems, r.ndat);
+    const boxBeamLabel = r.ndat>3 ? `${boxSumM.toFixed(2)} ม. × ${r.ndat} วัน × 10 บ.` : `${boxSumM.toFixed(2)} ม. × 30 (≤3 วัน)`;
+    let html = '';
+    if(boxBeamCost > 0) html += `🪵 ค่าแบบคาน: <strong>${fmtB(boxBeamCost)} บาท</strong> <span style="color:var(--text3);font-size:12px;">(${boxBeamLabel})</span><br>`;
+    // แสดงค่าแบบเสาแต่ละรายการ
+    (r.woodItems||[]).filter(w=>w.isPillar).forEach(w=>{
+      const p=w.pillarData;
+      const pCost=r.ndat>3?w.count*p.priceDay*r.ndat:w.count*p.price3;
+      const pLbl=r.ndat>3?`${w.count}ต้น × ${r.ndat}วัน × ${p.priceDay}บ.`:`${w.count}ต้น × ${p.price3}บ. (≤3วัน)`;
+      html += `🏛 ${p.label}: <strong style="color:#7c3aed;">${fmtB(pCost)} บาท</strong> <span style="color:var(--text3);font-size:12px;">(${pLbl})</span><br>`;
+    });
+    if(lateDays > 0) html += `⚠️ <strong>คืนช้า ${lateDays} วัน</strong> (กำหนด ${fmtDate(r.bdat)} → คืนจริง ${fmtDate(retDateVal)})<br>${detail}🔴 ค่าปรับช้า: <strong style="color:var(--accent2);">${fmtB(lateFinePure)} บาท</strong><br>`;
+    if(damageFine > 0) html += `🔨 ค่าปรับชำรุด/ขาดแผ่น: <strong style="color:#b45309;">${fmtB(damageFine)} บาท</strong><br>`;
+    if(discount > 0)   html += `🏷️ ส่วนลด: <strong style="color:#16a34a;">-${fmtB(discount)} บาท</strong><br>`;
+    html += `💰 ยอดรวมใหม่: <strong style="color:var(--accent2);font-size:17px;">${fmtB(finalTotal)} บาท</strong>`;
+    box.style.display='';
+    box.innerHTML = html;
+  } else {
+    box.style.display='none';
+  }
+  calcReturnChange();
+}
+
+function calcReturnChange() {
+  if(!selReturnId) return;
+  const r = getData().find(x=>x.id===selReturnId); if(!r) return;
+  const cashVal = parseFloat(document.getElementById('ret_cash').value)||0;
+  if(!cashVal) { document.getElementById('ret_change_box').style.display='none'; return; }
+  const retDateVal = document.getElementById('ret_date').value;
+  const bdat = new Date(r.bdat);
+  const retDate = new Date(retDateVal||r.bdat);
+  const lateDays = Math.max(0, Math.round((retDate-bdat)/(1000*3600*24)));
+  const {total:lateFine} = calcLatePenalty(r.woodItems, lateDays);
+  const damageFine = parseFloat(document.getElementById('ret_damage_fine').value)||0;
+  const discount   = parseFloat(document.getElementById('ret_discount').value)||0;
+  const {beamCost:_crcBc, pillarCost:_crcPc} = calcRentCost(r.woodItems, r.ndat);
+  const _crcRealBtotal = _crcBc + _crcPc + (r.addsum||0) + (r.addnamu||0) + ((r.addkan||0)*100) + (r.addother||0);
+  const finalTotal = Math.max(0, _crcRealBtotal + lateFine + damageFine - discount);
+  const change = cashVal - finalTotal;
+  const box = document.getElementById('ret_change_box');
+  box.style.display='';
+  if(change >= 0) {
+    box.style.background='#f0fdf4'; box.style.borderColor='#86efac';
+    box.innerHTML=`💵 รับเงิน: <strong>${fmtB(cashVal)} บาท</strong> &nbsp;|&nbsp; ยอดชำระ: <strong>${fmtB(finalTotal)} บาท</strong><br>💚 เงินทอน: <strong style="font-size:18px;color:#16a34a;">${fmtB(change)} บาท</strong>`;
+  } else {
+    box.style.background='#fff7ed'; box.style.borderColor='#fdba74';
+    box.innerHTML=`💵 รับเงิน: <strong>${fmtB(cashVal)} บาท</strong> &nbsp;|&nbsp; ยอดชำระ: <strong>${fmtB(finalTotal)} บาท</strong><br>🔴 ขาด: <strong style="font-size:18px;color:#dc2626;">${fmtB(Math.abs(change))} บาท</strong>`;
+  }
+}
+
+function cancelReturn() {
+  selReturnId=null;
+  document.getElementById('ret_form_area').style.display='none';
+  document.getElementById('ret_cash').value='';
+  document.getElementById('ret_damage_fine').value='0';
+  document.getElementById('ret_damage_note').value='';
+  document.getElementById('ret_discount').value='0';
+  document.getElementById('ret_change_box').style.display='none';
+}
+
+async function confirmReturn() {
+  if(!selReturnId) return;
+  const data=getData(); const r=data.find(x=>x.id===selReturnId); if(!r) return;
+  const retDateVal = document.getElementById('ret_date').value;
+  const retTimeVal = document.getElementById('ret_time').value;
+  const retCashVal = parseFloat(document.getElementById('ret_cash').value)||0;
+  const damageFineVal = parseFloat(document.getElementById('ret_damage_fine').value)||0;
+  const damageNoteVal = (document.getElementById('ret_damage_note').value||'').trim();
+  const discountVal   = parseFloat(document.getElementById('ret_discount').value)||0;
+  const bdat = new Date(r.bdat);
+  const retDate = new Date(retDateVal);
+  const lateDays = Math.max(0, Math.round((retDate - bdat)/(1000*3600*24)));
+  const {total:lateFine} = calcLatePenalty(r.woodItems, lateDays);
+  const {beamCost:_cfBc, pillarCost:_cfPc} = calcRentCost(r.woodItems, r.ndat);
+  const _cfRealBtotal = _cfBc + _cfPc + (r.addsum||0) + (r.addnamu||0) + ((r.addkan||0)*100) + (r.addother||0);
+  const finalTotal = Math.max(0, _cfRealBtotal + lateFine + damageFineVal - discountVal);
+
+  try {
+    showToast('⏳ กำลังบันทึก...');
+    await apiConfirmReturn(selReturnId, retDateVal, retTimeVal, lateDays, lateFine, finalTotal, retCashVal, damageFineVal, damageNoteVal, discountVal);
+    const updated = {...r, status:'returned', returnDate:retDateVal, returnTime:retTimeVal, lateDays, lateFine, finalTotal, cashReceived:retCashVal, damageFine:damageFineVal, damageNote:damageNoteVal, discount:discountVal};
+    cancelReturn();
+    document.getElementById('ret_search').value='';
+    await fetchAllRentals('all');
+    updateWoodBtnBadges();
+    searchRenter();
+    let msg = '✅ บันทึกการคืนสำเร็จ!';
+    if(lateDays>0 && damageFineVal>0) msg = `✅ บันทึกสำเร็จ! ช้า ${lateDays} วัน (${fmtB(lateFine)} บ.) + ชำรุด ${fmtB(damageFineVal)} บ.`;
+    else if(lateDays>0) msg = `✅ บันทึกสำเร็จ! คืนช้า ${lateDays} วัน ค่าปรับ ${fmtB(lateFine)} บาท`;
+    else if(damageFineVal>0) msg = `✅ บันทึกสำเร็จ! ค่าปรับชำรุด ${fmtB(damageFineVal)} บาท`;
+    else if(discountVal>0) msg = `✅ บันทึกสำเร็จ! ส่วนลด ${fmtB(discountVal)} บาท`;
+    showToast(msg);
+    openReturnPrintModal(updated);
+  } catch(e) {
+    showToast('❌ ' + e.message);
+  }
+}
+
+function openReturnPrintModal(rec) {
+  const ms=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  function fmt(d){if(!d)return'—';const[y,m,dd]=d.split('-');return`${parseInt(dd)} ${ms[parseInt(m)-1]} ${parseInt(y)+543}`;}
+  const woodRows=(rec.woodItems||[]).map(w=>{
+    if(w.isPillar) return `<tr><td style="padding:3px 6px;">${w.pillarData.label}</td><td style="padding:3px 6px;text-align:center;">${w.count} ต้น</td><td style="padding:3px 6px;text-align:right;">—</td></tr>`;
+    return `<tr><td style="padding:3px 6px;">${w.label||(WOOD_SIZES.find(s=>s.code===w.code)||{}).label||w.code} (${w.cm} ซม.)</td><td style="padding:3px 6px;text-align:center;">${w.count} แผ่น</td><td style="padding:3px 6px;text-align:right;">${(w.cm*w.count/100).toFixed(2)} ม.</td></tr>`;
+  }).join('');
+  let sqcmR=0; (rec.woodItems||[]).filter(w=>!w.isPillar).forEach(w=>{sqcmR+=w.cm*w.count;});
+  const sumMR=(sqcmR/2)/100;
+  const beamCostR=(rec.woodItems||[]).filter(w=>!w.isPillar).length?(rec.ndat>3?sumMR*10*rec.ndat:sumMR*30):0;
+  const beamLabelR=rec.ndat>3?`${sumMR.toFixed(2)} ม. × ${rec.ndat} วัน × 10 บ.`:`${sumMR.toFixed(2)} ม. × 30 (≤3วัน)`;
+  let pillarRowsR='';
+  (rec.woodItems||[]).filter(w=>w.isPillar).forEach(w=>{
+    const p=w.pillarData;
+    const cost=rec.ndat>3?w.count*p.priceDay*rec.ndat:w.count*p.price3;
+    const lbl=rec.ndat>3?`${p.label} ${w.count}ต้น × ${rec.ndat}วัน × ${p.priceDay}บ.`:`${p.label} ${w.count}ต้น × ${p.price3}บ. (≤3วัน)`;
+    pillarRowsR+=`<tr><td style="padding:3px 6px;">${lbl}</td><td style="text-align:right;">${fmtB(cost)} บาท</td></tr>`;
+  });
+  const extraRows = [
+    rec.addsum ? `<tr><td colspan="2" style="padding:3px 6px;">ค่าขนส่ง</td><td style="padding:3px 6px;text-align:right;">${fmtB(rec.addsum)} บาท</td></tr>` : '',
+    rec.addnamu ? `<tr><td colspan="2" style="padding:3px 6px;">ค่าไม้ยูคา</td><td style="padding:3px 6px;text-align:right;">${fmtB(rec.addnamu)} บาท</td></tr>` : '',
+    rec.addkan ? `<tr><td colspan="2" style="padding:3px 6px;">ท้องคาน (${rec.addkan} อัน)</td><td style="padding:3px 6px;text-align:right;">${rec.addkan*100} บาท</td></tr>` : '',
+    rec.addother ? `<tr><td colspan="2" style="padding:3px 6px;">${rec.addotherlabel||'อื่นๆ'}</td><td style="padding:3px 6px;text-align:right;">${fmtB(rec.addother)} บาท</td></tr>` : '',
+    rec.lateDays>0 ? (()=>{
+      const {beamFine, pillarFine, sumM:lsumM} = calcLatePenalty(rec.woodItems, rec.lateDays);
+      let rows='';
+      if(beamFine>0) rows+=`<tr style="color:#b5451b;"><td colspan="2" style="padding:3px 6px;">⚠️ ค่าปรับแบบคาน (${lsumM.toFixed(2)} ม. × ${rec.lateDays} วัน × 10 บ.)</td><td style="padding:3px 6px;text-align:right;">${fmtB(beamFine)} บาท</td></tr>`;
+      (rec.woodItems||[]).filter(w=>w.isPillar).forEach(w=>{
+        const f=w.count*w.pillarData.priceDay*rec.lateDays;
+        rows+=`<tr style="color:#b5451b;"><td colspan="2" style="padding:3px 6px;">⚠️ ค่าปรับ${w.pillarData.label} (${w.count}ต้น × ${rec.lateDays}วัน × ${w.pillarData.priceDay}บ.)</td><td style="padding:3px 6px;text-align:right;">${fmtB(f)} บาท</td></tr>`;
+      });
+      return rows;
+    })() : '',
+    rec.damageFine>0 ? `<tr style="color:#b45309;"><td colspan="2" style="padding:3px 6px;">🔨 ค่าปรับชำรุด/ขาดแผ่น${rec.damageNote?' ('+rec.damageNote+')':''}</td><td style="padding:3px 6px;text-align:right;">${fmtB(rec.damageFine)} บาท</td></tr>` : '',
+  ].filter(Boolean).join('');
+  const html = `
+    ${buildReceiptHeader('ใบเสร็จคืนไม้แบบ')}
+    <table style="width:100%;font-size:10px;margin-bottom:6px;">
+      <tr><td style="color:#333;width:90px;white-space:nowrap;">ชื่อผู้เช่า</td><td><b>${rec.fname}</b></td></tr>
+      ${rec.tel?`<tr><td style="color:#333;white-space:nowrap;">โทรศัพท์</td><td>${rec.tel}</td></tr>`:''}
+      ${rec.billNo?`<tr><td style="color:#333;white-space:nowrap;">เลขที่บิล</td><td><b>${rec.billNo}</b></td></tr>`:''}
+      <tr><td style="color:#333;white-space:nowrap;">วันที่เช่า</td><td>${fmt(rec.ddat)} ${rec.tdat||''}</td></tr>
+      <tr><td style="color:#333;white-space:nowrap;">กำหนดคืน</td><td>${fmt(rec.bdat)} (${rec.ndat} วัน)</td></tr>
+      <tr><td style="color:#333;white-space:nowrap;">วันคืนจริง</td><td><b>${fmt(rec.returnDate)} ${rec.returnTime||''}</b></td></tr>
+      ${rec.lateDays>0?`<tr><td style="color:#b5451b;white-space:nowrap;">คืนช้า</td><td style="color:#b5451b;font-weight:700;">${rec.lateDays} วัน</td></tr>`:''}
+    </table>
+    <div style="border-top:1px dashed #000;margin-bottom:4px;padding-top:4px;font-size:10px;font-weight:700;">รายการไม้แบบ</div>
+    <table style="width:100%;font-size:10px;border-collapse:collapse;margin-bottom:6px;">
+      <thead><tr style="border-bottom:1px solid #000;">
+        <th style="text-align:left;padding:1px 2px;">ขนาด</th>
+        <th style="text-align:center;padding:1px 2px;">จำนวน</th>
+        <th style="text-align:right;padding:1px 2px;">เมตร</th>
+      </tr></thead>
+      <tbody>${woodRows}</tbody>
+      <tfoot><tr style="border-top:1px solid #000;font-weight:700;">
+        <td colspan="2" style="padding:1px 2px;">รวม</td>
+        <td style="padding:1px 2px;text-align:right;">${rec.sumM} ม.</td>
+      </tfoot>
+    </table>
+    <div style="border-top:1px dashed #000;padding-top:4px;">
+      <table style="width:100%;font-size:10px;">
+        ${beamCostR>0?`<tr><td>ค่าแบบคาน (${beamLabelR})</td><td style="text-align:right;">${fmtB(beamCostR)} บ.</td></tr>`:''}
+        ${pillarRowsR}
+        ${extraRows}
+        ${rec.discount>0?`<tr style="color:#16a34a;"><td style="padding:2px 0;">🏷️ ส่วนลด</td><td style="text-align:right;">-${fmtB(rec.discount)} บาท</td></tr>`:''}
+        <tr style="border-top:1px solid #000;font-size:12px;font-weight:700;">
+          <td style="padding-top:3px;">รวมทั้งหมด</td>
+          <td style="padding-top:3px;text-align:right;">${fmtB(rec.finalTotal||rec.btotal)} บาท</td>
+        </tr>
+        ${rec.cashReceived>0?`
+        <tr style="border-top:1px dashed #ccc;">
+          <td style="padding-top:3px;">รับเงิน</td>
+          <td style="padding-top:3px;text-align:right;">${fmtB(rec.cashReceived)} บาท</td>
+        </tr>
+        <tr>
+          <td style="padding-top:2px;font-weight:700;color:${(rec.cashReceived-Number(rec.finalTotal||rec.btotal))>=0?'#16a34a':'#dc2626'};">${(rec.cashReceived-Number(rec.finalTotal||rec.btotal))>=0?'เงินทอน':'ขาด'}</td>
+          <td style="padding-top:2px;text-align:right;font-weight:700;font-size:13px;color:${(rec.cashReceived-Number(rec.finalTotal||rec.btotal))>=0?'#16a34a':'#dc2626'};">${fmtB(Math.abs(rec.cashReceived-Number(rec.finalTotal||rec.btotal)))} บาท</td>
+        </tr>`:''}
+      </table>
+    </div>
+    <div style="text-align:center;margin-top:8px;padding-top:6px;border-top:1px dashed #000;font-size:10px;">
+      ขอบคุณที่ใช้บริการ
+    </div>`;
+  document.getElementById('receipt-preview').innerHTML = html;
+  document.getElementById('print-modal').classList.add('open');
+}
+
+// RECORDS
+function filterRecords(f) {
+  curFilter=f;
+  ['all','active','returned'].forEach(x=>{ const b=document.getElementById('f-'+x); b.className='btn btn-secondary btn-sm'; });
+  const btn=document.getElementById('f-'+f); btn.className='btn btn-sm'; btn.style.background='var(--text)'; btn.style.color='#fff'; btn.style.borderColor='var(--text)';
+  renderRecords();
+}
+
+async function renderRecords() {
+  const q=(document.getElementById('rec_search')?.value||'').toLowerCase();
+  // โหลดจาก API
+  let summary = {total:0, active:0, returned:0, revenue:0};
+  try {
+    const res = await fetchAllRentals(curFilter, q);
+    summary = res.summary || summary;
+  } catch(e) {
+    showToast('❌ โหลดข้อมูลไม่สำเร็จ');
+  }
+  let data = getData();
+
+  document.getElementById('s_total').textContent = summary.total;
+  document.getElementById('s_active').textContent = summary.active;
+  document.getElementById('s_returned').textContent = summary.returned;
+  document.getElementById('s_revenue').textContent = fmtB(summary.revenue||0);
+
+  const c=document.getElementById('records-list');
+  if(!data.length) { c.innerHTML=`<div class="empty-state"><div class="eico">📋</div><p>ไม่มีรายการ</p></div>`; return; }
+  c.innerHTML=data.map(r=>`
+    <div class="record-card" onclick="showDetail('${r.id}')">
+      <div class="rec-avatar" style="${r.status==='returned'?'background:var(--bg);color:var(--text3);':''}">${r.fname.slice(0,2).toUpperCase()}</div>
+      <div>
+        <div class="rec-name">${r.fname} &nbsp;<span class="badge ${r.status==='active'?'badge-green':'badge-amber'}">${r.status==='active'?'กำลังเช่า':'คืนแล้ว'}</span>${r.lateDays>0?` <span class="badge" style="background:#fef3c7;color:#92400e;">⚠️ คืนช้า ${r.lateDays} วัน</span>`:''}</div>
+        <div class="rec-info">📞 ${r.tel||'—'} | 📅 ${fmtDate(r.ddat)} | 🪵 ${r.sumM} ม. (${r.ndat} วัน)${r.billNo?` | 🧾 ${r.billNo}`:''}</div>
+      </div>
+      <div class="rec-price">${fmtB(r.finalTotal||r.btotal)} ฿</div>
+    </div>`).join('');
+}
+
+function showDetail(id) {
+  const r=getData().find(x=>x.id===id); if(!r) return;
+  document.getElementById('modal-title').textContent='📋 '+r.fname;
+
+  // แถวรายการไม้
+  const wRows=(r.woodItems||[]).map(w=>{
+    if(w.isPillar) return `<tr>
+      <td style="color:#7c3aed;font-weight:600;">🏛 ${w.pillarData.label}</td>
+      <td>${w.count} ต้น</td>
+      <td style="color:#7c3aed;">—</td></tr>`;
+    return `<tr><td>${w.label||(WOOD_SIZES.find(s=>s.code===w.code)||{}).label||w.code} (${w.cm} ซม.)</td><td>${w.count} แผ่น</td><td>${((w.cm*w.count)/100).toFixed(2)} ม.</td></tr>`;
+  }).join('');
+
+  // คำนวณค่าเช่าแยกประเภท
+  const {sumM, beamCost, pillarCost} = calcRentCost(r.woodItems, r.ndat);
+  const beamLabel = r.ndat>3 ? `${sumM.toFixed(2)} ม. × ${r.ndat} วัน × 10 บ.` : `${sumM.toFixed(2)} ม. × 30 (≤3วัน)`;
+
+  let pillarCostRows='';
+  (r.woodItems||[]).filter(w=>w.isPillar).forEach(w=>{
+    const p=w.pillarData;
+    const cost=r.ndat>3?w.count*p.priceDay*r.ndat:w.count*p.price3;
+    const lbl=r.ndat>3?`${p.label} ${w.count}ต้น × ${r.ndat}วัน × ${p.priceDay}บ.`:`${p.label} ${w.count}ต้น × ${p.price3}บ. (≤3วัน)`;
+    pillarCostRows+=`<li>🏛 ${lbl}: <strong style="color:#7c3aed;">${fmtB(cost)} บาท</strong></li>`;
+  });
+
+  // ค่าปรับ — แสดงรายละเอียดแยก
+  let lateFineDetail='';
+  if(r.lateDays>0) {
+    const {beamFine, pillarFine} = calcLatePenalty(r.woodItems, r.lateDays);
+    if(beamFine>0) lateFineDetail+=`🪵 แบบคาน ${sumM.toFixed(2)}ม. × ${r.lateDays}วัน × 10บ. = ${fmtB(beamFine)} บาท`;
+    (r.woodItems||[]).filter(w=>w.isPillar).forEach(w=>{
+      const f=w.count*w.pillarData.priceDay*r.lateDays;
+      if(lateFineDetail) lateFineDetail+=' | ';
+      lateFineDetail+=`🏛 ${w.pillarData.label} ${w.count}ต้น × ${r.lateDays}วัน × ${w.pillarData.priceDay}บ. = ${fmtB(f)} บาท`;
+    });
+  }
+
+  document.getElementById('modal-content').innerHTML=`
+    <table class="items-table">
+      <thead><tr><th>รหัส/ขนาด</th><th>จำนวน</th><th>เมตร</th></tr></thead>
+      <tbody>${wRows}</tbody>
+    </table>
+    <ul class="det-list">
+      ${r.billNo?`<li>🧾 เลขที่บิล: <strong>${r.billNo}</strong></li>`:''}
+      <li>📅 วันที่เช่า: <strong>${fmtDate(r.ddat)} ${r.tdat||''}</strong></li>
+      <li>📅 กำหนดคืน: <strong>${fmtDate(r.bdat)}</strong> (${r.ndat} วัน)</li>
+      ${r.returnDate?`<li>✅ คืนจริง: <strong>${fmtDate(r.returnDate)} ${r.returnTime||''}</strong></li>`:''}
+      ${r.lateDays>0?`<li style="color:var(--accent2);">⚠️ คืนช้า: <strong>${r.lateDays} วัน</strong> — ค่าปรับ <strong>${fmtB(r.lateFine)} บาท</strong><br><span style="font-size:12px;color:var(--text3);">${lateFineDetail}</span></li>`:''}
+      ${r.damageFine>0?`<li style="color:#b45309;">🔨 ค่าปรับชำรุด/ขาดแผ่น: <strong>${fmtB(r.damageFine)} บาท</strong>${r.damageNote?` <span style="font-size:12px;color:var(--text3);">(${r.damageNote})</span>`:''}</li>`:''}
+      ${r.discount>0?`<li style="color:#16a34a;">🏷️ ส่วนลด: <strong>-${fmtB(r.discount)} บาท</strong></li>`:''}
+      ${r.cashReceived>0?`<li>💵 รับเงินมา: <strong>${fmtB(r.cashReceived)} บาท</strong>${(r.cashReceived - Number(r.finalTotal||r.btotal)) >= 0 ? ` &nbsp;|&nbsp; เงินทอน: <strong style="color:#16a34a;">${fmtB(r.cashReceived - Number(r.finalTotal||r.btotal))} บาท</strong>` : ` &nbsp;|&nbsp; <span style="color:#dc2626;">ขาด ${fmtB(Number(r.finalTotal||r.btotal) - r.cashReceived)} บาท</span>`}</li>`:''}
+      <li>📞 โทร: ${r.tel||'—'}</li>
+      ${sumM>0?`<li>🪵 แบบคานรวม: <strong>${sumM.toFixed(2)} เมตร</strong></li>`:''}
+      ${beamCost>0?`<li>💰 ค่าแบบคาน: <strong>${fmtB(beamCost)} บาท</strong> <span style="font-size:12px;color:var(--text3);">(${beamLabel})</span></li>`:''}
+      ${pillarCostRows}
+      ${r.addsum?`<li>🚛 ค่าขนส่ง: ${r.addsum} บาท</li>`:''}
+      ${r.addnamu?`<li>🌳 ค่าไม้ยูคา: ${r.addnamu} บาท</li>`:''}
+      ${r.addkan?`<li>🔧 ท้องคาน: ${r.addkan} อัน (${r.addkan*100} บาท)</li>`:''}
+      ${r.addother?`<li>➕ ${r.addotherlabel||'อื่นๆ'}: ${fmtB(r.addother)} บาท</li>`:''}
+      <li style="border-top:2px solid var(--border);margin-top:8px;padding-top:10px;">💰 ค่าเช่า: <strong>${fmtB(r.btotal)} บาท</strong>${r.lateDays>0?` + ค่าปรับ ${fmtB(r.lateFine)} บาท`:''}</li>
+      <li style="padding-top:4px;">💰 รวมทั้งหมด: <strong style="color:var(--accent2);font-size:20px;">${fmtB(r.finalTotal||r.btotal)} บาท</strong></li>
+    </ul>`;
+  // Reset footer กลับสู่ปุ่มมาตรฐาน (เพื่อป้องกันกรณีที่ openEditCustomerModal เคย override ไว้)
+  const footerEl = document.querySelector('#detail-modal .modal-footer');
+  footerEl.innerHTML = `
+    <button class="btn btn-secondary" onclick="closeModal()">ปิด</button>
+    <button class="btn btn-secondary" id="modal-print">🖨️ พิมพ์</button>
+    <button class="btn btn-danger" id="modal-del">🗑 ลบรายการนี้</button>
+  `;
+
+  document.getElementById('modal-del').onclick=()=>deleteRecord(id);
+  document.getElementById('modal-print').onclick=()=>printFromDetail(r);
+
+  // ปุ่มกำหนดเลขบิล — แสดงเฉพาะรายการที่ยังไม่มีเลขบิล
+  let assignBtn = document.getElementById('modal-assign-bill');
+  if (!assignBtn) {
+    assignBtn = document.createElement('button');
+    assignBtn.id = 'modal-assign-bill';
+    assignBtn.className = 'btn btn-secondary';
+    document.querySelector('#detail-modal .modal-footer').insertBefore(
+      assignBtn,
+      document.getElementById('modal-print')
+    );
+  }
+  if (!r.billNo) {
+    assignBtn.style.display = '';
+    assignBtn.textContent = '🧾 กำหนดเลขบิล';
+    assignBtn.onclick = async () => {
+      try {
+        showToast('⏳ กำลังกำหนดเลขบิล...');
+        const result = await assignBillNo(id);
+        showToast(`✅ กำหนดเลขบิล ${result.billNo} สำเร็จ`);
+        await fetchAllRentals();
+        // อัปเดต r แล้วเปิด modal ใหม่
+        const updated = getData().find(x => x.id === id);
+        if (updated) showDetail(id);
+      } catch(e) {
+        showToast('❌ ' + e.message);
+      }
+    };
+  } else {
+    assignBtn.style.display = 'none';
+  }
+
+  const modal = document.getElementById('detail-modal');
+  modal.style.display = '';
+  modal.classList.add('open');
+}
+
+function printFromDetail(r) {
+  const ms=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  function fmt(d){if(!d)return'—';const[y,m,dd]=d.split('-');return`${parseInt(dd)} ${ms[parseInt(m)-1]} ${parseInt(y)+543}`;}
+
+  const woodRows=(r.woodItems||[]).map(w=>{
+    if(w.isPillar) return `<tr><td style="padding:1px 2px;">${w.pillarData.label}</td><td style="padding:1px 2px;text-align:center;">${w.count} ต้น</td><td style="padding:1px 2px;text-align:right;">—</td></tr>`;
+    return `<tr><td style="padding:1px 2px;">${w.cm} ซม.</td><td style="padding:1px 2px;text-align:center;">${w.count} แผ่น</td><td style="padding:1px 2px;text-align:right;">${(w.cm*w.count/100).toFixed(2)} ม.</td></tr>`;
+  }).join('');
+
+  let sqcm=0; (r.woodItems||[]).filter(w=>!w.isPillar).forEach(w=>{sqcm+=w.cm*w.count;});
+  const sumM=(sqcm/2)/100;
+  const beamCost=(r.woodItems||[]).filter(w=>!w.isPillar).length?(r.ndat>3?sumM*10*r.ndat:sumM*30):0;
+  const beamLabel=r.ndat>3?`${sumM.toFixed(2)} ม. × ${r.ndat} วัน × 10 บ.`:`${sumM.toFixed(2)} ม. × 30 (≤3วัน)`;
+
+  let pillarRows='';
+  (r.woodItems||[]).filter(w=>w.isPillar).forEach(w=>{
+    const p=w.pillarData;
+    const cost=r.ndat>3?w.count*p.priceDay*r.ndat:w.count*p.price3;
+    const lbl=r.ndat>3?`${p.label} ${w.count}ต้น × ${r.ndat}วัน × ${p.priceDay}บ.`:`${p.label} ${w.count}ต้น × ${p.price3}บ. (≤3วัน)`;
+    pillarRows+=`<tr><td style="padding:1px 2px;">${lbl}</td><td style="text-align:right;">${fmtB(cost)} บ.</td></tr>`;
+  });
+
+  // ค่าปรับ
+  let fineRows='';
+  if(r.lateDays>0) {
+    const {beamFine,pillarFine,sumM:ls}=calcLatePenalty(r.woodItems,r.lateDays);
+    if(beamFine>0) fineRows+=`<tr style="color:#b5451b;"><td style="padding:1px 2px;">ค่าปรับช้า แบบคาน (${ls.toFixed(2)}ม. × ${r.lateDays}วัน × 10บ.)</td><td style="text-align:right;">${fmtB(beamFine)} บ.</td></tr>`;
+    (r.woodItems||[]).filter(w=>w.isPillar).forEach(w=>{
+      const f=w.count*w.pillarData.priceDay*r.lateDays;
+      fineRows+=`<tr style="color:#b5451b;"><td style="padding:1px 2px;">ค่าปรับช้า ${w.pillarData.label} (${w.count}ต้น × ${r.lateDays}วัน × ${w.pillarData.priceDay}บ.)</td><td style="text-align:right;">${fmtB(f)} บ.</td></tr>`;
+    });
+  }
+  if(r.damageFine>0) {
+    fineRows+=`<tr style="color:#b45309;"><td style="padding:1px 2px;">🔨 ค่าปรับชำรุด/ขาดแผ่น${r.damageNote?' ('+r.damageNote+')':''}</td><td style="text-align:right;">${fmtB(r.damageFine)} บ.</td></tr>`;
+  }
+
+  const extraRows=[
+    r.addsum?`<tr><td style="padding:1px 2px;">ค่าขนส่ง</td><td style="text-align:right;">${fmtB(r.addsum)} บ.</td></tr>`:'',
+    r.addnamu?`<tr><td style="padding:1px 2px;">ค่าไม้ยูคา</td><td style="text-align:right;">${fmtB(r.addnamu)} บ.</td></tr>`:'',
+    r.addkan?`<tr><td style="padding:1px 2px;">ท้องคาน (${r.addkan} อัน)</td><td style="text-align:right;">${r.addkan*100} บ.</td></tr>`:'',
+    r.addother?`<tr><td style="padding:1px 2px;">${r.addotherlabel||'อื่นๆ'}</td><td style="text-align:right;">${fmtB(r.addother)} บ.</td></tr>`:'',
+  ].filter(Boolean).join('');
+
+  const isReturn = r.status === 'returned';
+  const title = isReturn ? 'ใบเสร็จคืนไม้แบบ' : 'ใบเสร็จรับเงิน';
+
+  const html = `
+    ${buildReceiptHeader(title)}
+    <table style="width:100%;font-size:10px;margin-bottom:6px;">
+      <tr><td style="color:#333;width:90px;white-space:nowrap;">ชื่อผู้เช่า</td><td><b>${r.fname}</b></td></tr>
+      ${r.tel?`<tr><td style="color:#333;white-space:nowrap;">โทรศัพท์</td><td>${r.tel}</td></tr>`:''}
+      ${r.billNo?`<tr><td style="color:#333;white-space:nowrap;">เลขที่บิล</td><td><b>${r.billNo}</b></td></tr>`:''}
+      <tr><td style="color:#333;white-space:nowrap;">วันที่เช่า</td><td>${fmt(r.ddat)} ${r.tdat||''}</td></tr>
+      <tr><td style="color:#333;white-space:nowrap;">กำหนดคืน</td><td><b>${fmt(r.bdat)}</b> (${r.ndat} วัน)</td></tr>
+      ${isReturn?`<tr><td style="color:#333;white-space:nowrap;">วันคืนจริง</td><td><b>${fmt(r.returnDate)} ${r.returnTime||''}</b></td></tr>`:''}
+      ${r.lateDays>0?`<tr><td style="color:#b5451b;white-space:nowrap;">คืนช้า</td><td style="color:#b5451b;font-weight:700;">${r.lateDays} วัน</td></tr>`:''}
+    </table>
+    <div style="border-top:1px dashed #000;margin-bottom:4px;padding-top:4px;font-size:10px;font-weight:700;">รายการไม้แบบ</div>
+    <table style="width:100%;font-size:10px;border-collapse:collapse;margin-bottom:6px;">
+      <thead><tr style="border-bottom:1px solid #000;">
+        <th style="text-align:left;padding:1px 2px;">ขนาด</th>
+        <th style="text-align:center;padding:1px 2px;">จำนวน</th>
+        <th style="text-align:right;padding:1px 2px;">เมตร</th>
+      </tr></thead>
+      <tbody>${woodRows}</tbody>
+      <tfoot><tr style="border-top:1px solid #000;font-weight:700;">
+        <td colspan="2" style="padding:1px 2px;">รวม</td>
+        <td style="padding:1px 2px;text-align:right;">${r.sumM} ม.</td>
+      </tfoot>
+    </table>
+    <div style="border-top:1px dashed #000;padding-top:4px;">
+      <table style="width:100%;font-size:10px;">
+        ${beamCost>0?`<tr><td style="padding:1px 2px;">ค่าแบบคาน (${beamLabel})</td><td style="text-align:right;">${fmtB(beamCost)} บ.</td></tr>`:''}
+        ${pillarRows}
+        ${extraRows}
+        ${fineRows}
+        ${r.discount>0?`<tr style="color:#16a34a;"><td style="padding:1px 2px;">🏷️ ส่วนลด</td><td style="text-align:right;">-${fmtB(r.discount)} บาท</td></tr>`:''}
+        <tr style="border-top:1px solid #000;font-size:12px;font-weight:700;">
+          <td style="padding-top:3px;">รวมทั้งหมด</td>
+          <td style="padding-top:3px;text-align:right;">${fmtB(r.finalTotal||r.btotal)} บาท</td>
+        </tr>
+        ${r.cashReceived>0?`
+        <tr style="border-top:1px dashed #ccc;">
+          <td style="padding-top:3px;">รับเงิน</td>
+          <td style="padding-top:3px;text-align:right;">${fmtB(r.cashReceived)} บาท</td>
+        </tr>
+        <tr>
+          <td style="padding-top:2px;font-weight:700;color:${(r.cashReceived-Number(r.finalTotal||r.btotal))>=0?'#16a34a':'#dc2626'};">${(r.cashReceived-Number(r.finalTotal||r.btotal))>=0?'เงินทอน':'ขาด'}</td>
+          <td style="padding-top:2px;text-align:right;font-weight:700;font-size:13px;color:${(r.cashReceived-Number(r.finalTotal||r.btotal))>=0?'#16a34a':'#dc2626'};">${fmtB(Math.abs(r.cashReceived-Number(r.finalTotal||r.btotal)))} บาท</td>
+        </tr>`:''}
+      </table>
+    </div>
+    <div style="text-align:center;margin-top:8px;padding-top:6px;border-top:1px dashed #000;font-size:10px;">
+      ขอบคุณที่ใช้บริการ
+    </div>`;
+
+  const w = window.open('','_blank','width=595,height=842');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${title}</title>
+    <style>
+      * { box-sizing:border-box; margin:0; padding:0; }
+      html { display:flex; justify-content:center; min-height:100%; }
+      body { font-family:'Sarabun',sans-serif; font-size:14px; padding:10px 14px; color:#000; width:148mm; }
+      table { width:100%; border-collapse:collapse; }
+      td, th { font-size:13px; padding:3px 5px; }
+      @media print { html { display:block; } body { width:148mm; margin:0 auto; padding:10px 14px; } @page { margin:8mm; size:A5 portrait; } }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+    </head><body>${html}<script>window.onload=function(){window.print();}<\/script></body></html>`);
+  w.document.close();
+}
+
+async function deleteRecord(id) {
+  if(!confirm('ยืนยันการลบรายการนี้?')) return;
+  try {
+    await apiDelete(id);
+    await fetchAllRentals();
+    closeModal(); renderRecords(); showToast('🗑 ลบรายการสำเร็จ');
+  } catch(e) {
+    showToast('❌ ' + e.message);
+  }
+}
+
+function closeModal() { 
+  const modal = document.getElementById('detail-modal');
+  modal.classList.remove('open');
+  modal.style.display = '';
+}
+async function clearAllData() {
+  if(!confirm('⚠️ ยืนยันการลบข้อมูลทั้งหมด? ไม่สามารถกู้คืนได้!')) return;
+  const data = getData();
+  try {
+    showToast('⏳ กำลังลบ...');
+    for (const r of data) await apiDelete(r.id);
+    await fetchAllRentals();
+    renderRecords(); showToast('🗑 ลบข้อมูลทั้งหมดแล้ว');
+  } catch(e) {
+    showToast('❌ ' + e.message);
+  }
+}
+
+// EXPORT / IMPORT
+function exportCSV() {
+  const data=getData(); if(!data.length) { showToast('ไม่มีข้อมูล'); return; }
+  const heads=['ชื่อ','โทร','วันเช่า','เวลา','กำหนดคืน','วันคืนจริง','วันยืม','เมตรรวม','ค่าขนส่ง','ค่าไม้ยูคา','ท้องคาน(อัน)','อื่นๆ','ยอดรวม','สถานะ'];
+  const rows=data.map(r=>[r.fname,r.tel||'',r.ddat,r.tdat||'',r.bdat,r.returnDate||'',r.ndat,r.sumM,r.addsum,r.addnamu,r.addkan,r.addother||0,r.btotal,r.status==='active'?'กำลังเช่า':'คืนแล้ว']);
+  const csv='\uFEFF'+[heads,...rows].map(row=>row.map(v=>`"${v}"`).join(',')).join('\n');
+  dl(csv,`mabmai_${td()}.csv`,'text/csv'); showToast('📤 Export CSV สำเร็จ');
+}
+
+function exportJSON() {
+  dl(JSON.stringify(getData(),null,2),`mabmai_backup_${td()}.json`,'application/json'); showToast('💾 สำรองข้อมูลสำเร็จ');
+}
+
+function doImport(e) {
+  const file=e.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=async ev=>{
+    try {
+      const imp=JSON.parse(ev.target.result);
+      if(!Array.isArray(imp)) throw 0;
+      const existing=getData(); const existIds=new Set(existing.map(r=>r.id));
+      const newRecs=imp.filter(r=>!existIds.has(r.id));
+      showToast(`⏳ กำลังนำเข้า ${newRecs.length} รายการ...`);
+      for(const rec of newRecs) await apiSaveRent(rec);
+      await fetchAllRentals();
+      renderRecords(); showToast(`✅ นำเข้า ${newRecs.length} รายการสำเร็จ`);
+    } catch(err) { showToast('❌ ไฟล์ไม่ถูกต้อง หรือเชื่อมต่อ API ไม่ได้'); }
+    e.target.value='';
+  };
+  reader.readAsText(file);
+}
+
+async function searchRenter() {
+  const q = (document.getElementById('ret_search')?.value || '').toLowerCase().trim();
+  try {
+    await fetchAllRentals('active', q);
+  } catch(e) { /* ใช้ cache */ }
+  const data = getData().filter(r => r.status === 'active');
+  const el = document.getElementById('ret_results');
+  if (!q && !data.length) { el.innerHTML = `<div class="empty-state"><div class="eico">🔍</div><p>ยังไม่มีรายการกำลังเช่า</p></div>`; return; }
+  if (!data.length) { el.innerHTML = `<div class="empty-state"><div class="eico">🔍</div><p>ไม่พบ "${q}"</p></div>`; return; }
+  el.innerHTML = data.map(r => `
+    <div class="record-card" onclick="selectRenter('${r.id}')">
+      <div class="rec-avatar">${r.fname.slice(0,2).toUpperCase()}</div>
+      <div>
+        <div class="rec-name">${r.fname} <span class="badge badge-green">กำลังเช่า</span></div>
+        <div class="rec-info">📞 ${r.tel||'—'} | 📅 ${fmtDate(r.ddat)} → ${fmtDate(r.bdat)}</div>
+      </div>
+      <div class="rec-price">${fmtB(r.btotal)} ฿</div>
+    </div>`).join('');
+}
+
+function dl(content, filename, mime) {
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type:mime})); a.download=filename; a.click();
+}
+
+// ==========================================
+// แก้ไขชื่อลูกค้า
+// ==========================================
+async function searchCustomers() {
+  const q = (document.getElementById('ec_search')?.value || '').toLowerCase().trim();
+  try {
+    await fetchAllRentals('all');  // ดึงข้อมูลทั้งหมด ไม่ส่ง q
+  } catch(e) { /* ใช้ cache */ }
+  
+  let data = getData();
+  
+  if (q) {
+    // ค้นหาแบบปกติ
+    data = data.filter(r => 
+      r.fname.toLowerCase().includes(q) || 
+      (r.tel && r.tel.includes(q))
+    );
+  } else {
+    // ถ้าไม่มี query ให้แสดงเฉพาะผู้เช่าที่กำลังเช่าอยู่
+    data = data.filter(r => r.status === 'active');
+  }
+  
+  const el = document.getElementById('ec-search-results');
+  
+  if (!q && !data.length) { 
+    el.innerHTML = '<div class="empty-state"><div class="eico">🎉</div><p>ไม่มีผู้เช่าที่กำลังเช่าอยู่</p></div>'; 
+    return; 
+  }
+  
+  if (q && !data.length) { 
+    el.innerHTML = `<div class="empty-state"><div class="eico">🔍</div><p>ไม่พบ "${q}"</p></div>`; 
+    return; 
+  }
+  
+  // ถ้าไม่มี query ให้แสดง heading
+  let heading = '';
+  if (!q) {
+    heading = `<div style="font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;padding:0 8px;">👥 ผู้เช่าที่กำลังเช่าอยู่ (${data.length})</div>`;
+  }
+  
+  el.innerHTML = heading + data.map(r => {
+    const isActive = r.status === 'active';
+    const badgeClass = isActive ? 'badge-green' : 'badge-amber';
+    const badgeText  = isActive ? 'กำลังเช่า' : 'คืนแล้ว';
+    const avatarStyle = isActive
+      ? 'background:var(--accent-light);color:var(--accent);'
+      : 'background:var(--bg);color:var(--text3);';
+    return `
+    <div class="record-card" style="cursor:pointer;transition:all .2s;" id="search-card-${r.id}" data-search-record-id="${r.id}">
+      <div class="rec-avatar" style="${avatarStyle}">${r.fname.slice(0,2).toUpperCase()}</div>
+      <div style="flex:1;">
+        <div class="rec-name">${r.fname} <span class="badge ${badgeClass}">${badgeText}</span></div>
+        <div class="rec-info">📞 ${r.tel||'—'} | 📅 ${fmtDate(r.ddat)} → ${fmtDate(r.bdat)} | ${r.ndat} วัน${r.noSun?' 🚫อา.':''}</div>
+      </div>
+      <div style="color:#999;font-size:12px;text-align:right;display:flex;flex-direction:column;gap:4px;">
+        <button class="btn btn-primary btn-xs" onclick="event.stopPropagation(); openEditCustomerModal('${r.id}')">✏️ แก้ไข</button>
+      </div>
+    </div>`;
+  }).join('');
+  
+  // ✅ Attach click handlers to search results
+  setTimeout(() => {
+    document.querySelectorAll('[data-search-record-id]').forEach(card => {
+      card.addEventListener('click', function() {
+        const recordId = this.getAttribute('data-search-record-id');
+        openEditCustomerModal(recordId);
+      });
+    });
+  }, 0);
+}
+
+function calcEditDays() {
+  const d1 = document.getElementById('ec_ddat')?.value;
+  const d2 = document.getElementById('ec_bdat')?.value;
+  const tdat = document.getElementById('ec_tdat')?.value || '';
+  const noSun = document.getElementById('ec_no_sunday')?.checked || false;
+  const ndatEl = document.getElementById('ec_ndat');
+  if (!d1 || !d2 || !ndatEl) return;
+  const after15 = tdat >= '15:00';
+  let diff = Math.round((new Date(d2) - new Date(d1)) / 86400000) + (after15 ? 0 : 1);
+  if (noSun) {
+    let cur = new Date(d1); cur.setDate(cur.getDate()+1);
+    const end = new Date(d2);
+    while (cur < end) { if (cur.getDay()===0) diff--; cur.setDate(cur.getDate()+1); }
+  }
+  ndatEl.value = Math.max(1, diff);
+}
+
+function openEditCustomerModal(id) {
+  const r = getData().find(x => x.id === id);
+  if (!r) { showToast('❌ ไม่พบรายการ'); return; }
+
+  const labelStyle = 'font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:6px;';
+  const inputStyle = 'width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--radius);font-size:14px;font-family:Sarabun,sans-serif;background:var(--card);color:var(--text1);box-sizing:border-box;';
+  const groupStyle = 'margin-bottom:14px;';
+
+  const modalHTML = `
+    <div style="background:var(--bg);padding:14px 16px;border-radius:var(--radius);margin-bottom:18px;border:1px solid var(--border);">
+      <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;">ข้อมูลปัจจุบัน</div>
+      <div style="font-size:14px;font-weight:600;">${r.fname}</div>
+      <div style="font-size:12px;color:var(--text2);margin-top:3px;">📞 ${r.tel||'—'} | 📅 ${fmtDate(r.ddat)} ${r.tdat||''} → ${fmtDate(r.bdat)} | ${r.ndat} วัน${r.noSun?' 🚫อา.':''} | สถานะ: ${r.status==='active'?'กำลังเช่า':'คืนแล้ว'}</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+      <div>
+        <label style="${labelStyle}">ชื่อ-สกุล *</label>
+        <input type="text" id="ec_fname" value="${r.fname}" placeholder="กรอกชื่อ" style="${inputStyle}">
+      </div>
+      <div>
+        <label style="${labelStyle}">เบอร์โทร</label>
+        <input type="tel" id="ec_tel" value="${r.tel||''}" placeholder="0801234567" maxlength="10" style="${inputStyle}">
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+      <div>
+        <label style="${labelStyle}">วันที่เช่า</label>
+        <input type="date" id="ec_ddat" value="${r.ddat||''}" onchange="calcEditDays()" style="${inputStyle}">
+      </div>
+      <div>
+        <label style="${labelStyle}">เวลาเช่า</label>
+        <input type="time" id="ec_tdat" value="${r.tdat||''}" onchange="calcEditDays()" style="${inputStyle}">
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px;">
+      <div>
+        <label style="${labelStyle}">วันที่คืน (กำหนด)</label>
+        <input type="date" id="ec_bdat" value="${r.bdat||''}" onchange="calcEditDays()" style="${inputStyle}">
+      </div>
+      <div>
+        <label style="${labelStyle}">จำนวนวันยืม</label>
+        <input type="text" id="ec_ndat" value="${r.ndat||1}" readonly style="${inputStyle}background:var(--bg);color:var(--text2);">
+      </div>
+      <div style="display:flex;align-items:flex-end;padding-bottom:2px;">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--text2);">
+          <input type="checkbox" id="ec_no_sunday" ${r.noSun?'checked':''} onchange="calcEditDays()" style="width:16px;height:16px;accent-color:var(--accent);cursor:pointer;">
+          <span>🚫 ไม่ทำงานวันอาทิตย์</span>
+        </label>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('modal-title').textContent = '✏️ แก้ไขข้อมูลการเช่า';
+  document.getElementById('modal-content').innerHTML = modalHTML;
+
+  const footer = document.querySelector('#detail-modal .modal-footer');
+  if (footer) {
+    footer.innerHTML = `
+      <button class="btn btn-secondary" onclick="closeModal()">ยกเลิก</button>
+      <button class="btn btn-primary" id="modal-save-edit">💾 บันทึกการเปลี่ยนแปลง</button>
+    `;
+    document.getElementById('modal-save-edit').onclick = () => saveEditCustomer(id);
+  }
+
+  const modal = document.getElementById('detail-modal');
+  modal.style.display = '';
+  modal.classList.add('open');
+}
+
+async function saveEditCustomer(id) {
+  const fname  = (document.getElementById('ec_fname')?.value  || '').trim();
+  const tel    = (document.getElementById('ec_tel')?.value    || '').trim();
+  const ddat   = (document.getElementById('ec_ddat')?.value   || '').trim();
+  const tdat   = (document.getElementById('ec_tdat')?.value   || '').trim();
+  const bdat   = (document.getElementById('ec_bdat')?.value   || '').trim();
+  const ndat   = parseInt(document.getElementById('ec_ndat')?.value) || 1;
+  const noSun  = document.getElementById('ec_no_sunday')?.checked || false;
+
+  if (!fname) { showToast('❌ กรุณากรอกชื่อลูกค้า'); return; }
+  if (!ddat)  { showToast('❌ กรุณาเลือกวันที่เช่า'); return; }
+  if (!bdat)  { showToast('❌ กรุณาเลือกวันที่คืน'); return; }
+
+  try {
+    showToast('⏳ กำลังบันทึก...');
+    const json = LocalAPI.updateRentalInfo({ id, fname, tel, ddat, tdat, bdat, ndat, noSun });
+    if (!json.ok) throw new Error(json.error);
+
+    await fetchAllRentals();
+    closeModal();
+    const ecSearch = document.getElementById('ec_search');
+    if (ecSearch) { ecSearch.value = ''; searchCustomers(); }
+    showToast('✅ แก้ไขข้อมูลการเช่าสำเร็จ');
+  } catch(e) {
+    showToast('❌ ' + e.message);
+  }
+}
+
+function td() { return new Date().toISOString().slice(0,10).replace(/-/g,''); }
+
+// แสดงราคา: ถ้ามีทศนิยม → แสดง 2 ตำแหน่ง, ถ้าเป็นจำนวนเต็ม → ไม่แสดง
+function fmtB(n) {
+  const v = parseFloat(n) || 0;
+  return v % 1 === 0 ? v.toLocaleString() : v.toFixed(2);
+}
+
+function fmtDate(d) {
+  if(!d) return '—';
+  const [y,m,dd]=d.split('-');
+  const ms=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  return `${parseInt(dd)} ${ms[parseInt(m)-1]} ${parseInt(y)+543}`;
+}
+
+let toastTimer;
+function showToast(msg) {
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+document.getElementById('detail-modal').addEventListener('click',e=>{ if(e.target===e.currentTarget) closeModal(); });
+document.getElementById('wood-popup').addEventListener('click',e=>{ if(e.target===e.currentTarget) closeWoodPopup(); });
+document.getElementById('print-modal').addEventListener('click',e=>{ if(e.target===e.currentTarget) closePrintModal(); });
+
+// init filter button style
+document.getElementById('f-all').style.cssText='background:var(--text);color:#fff;border-color:var(--text);';
+
+// =============================================
+// ระบบสต็อกสินค้า (MySQL via API)
+// =============================================
+let _stockCache = {}; // cache สต็อกใน memory
+
+async function loadStock() {
+  try {
+    const json = LocalAPI.getStock();
+    if (json.ok) _stockCache = json.stock || {};
+  } catch(e) { /* ใช้ cache เดิม */ }
+}
+function getStock() { return _stockCache; }
+async function saveStockToDB(stockObj) {
+  const json = LocalAPI.saveStock({ stock: stockObj });
+  if (!json.ok) throw new Error(json.error || 'บันทึกสต็อกไม่สำเร็จ');
+  return json;
+}
+
+// คำนวณจำนวนที่ถูกเช่าอยู่จาก active rentals
+function calcRented() {
+  const rented = {};
+  (_activeData || getData().filter(r=>r.status==='active')).forEach(r=>{
+    (r.woodItems||[]).forEach(w=>{
+      rented[w.code] = (rented[w.code]||0) + w.count;
+    });
+  });
+  return rented;
+}
+
+// หักสต็อกเมื่อเช่า — ไม่ต้องหักใน localStorage แล้ว เพราะใช้ calcRented() คำนวณแทน
+function deductStock(items) { /* no-op: ใช้ calcRented() แทน */ }
+
+// คืนสต็อกเมื่อนำมาคืน — ไม่ต้องบวกคืนใน localStorage แล้ว เพราะใช้ calcRented() คำนวณแทน
+function returnStock(items) { /* no-op: ใช้ calcRented() แทน */ }
+
+// ตรวจสอบสต็อกก่อนเช่า — คืน array ของรายการที่ไม่พอ
+function checkStockAvail(items) {
+  const s = getStock();
+  const rented = calcRented();
+  const insufficient = [];
+
+  // ตรวจ P8-300 และ P10 รวมกัน (P10 อาจถูกยืมมาเสริม P8-300)
+  const p8Item = items.find(w=>w.code==='P8-300');
+  const p10Item = items.find(w=>w.code==='P10');
+  const p8Used = p8Item ? p8Item.count : 0;
+  const p10Used = p10Item ? p10Item.count : 0;
+  const p8Avail = s['P8-300'] !== undefined ? Math.max(0, (s['P8-300']||0) - (rented['P8-300']||0)) : null;
+  const p10Avail = s['P10'] !== undefined ? Math.max(0, (s['P10']||0) - (rented['P10']||0)) : null;
+
+  // ตรวจ P8-300: ถ้าเกินให้ดูว่ารวม P10 พอไหม
+  if(p8Item && p8Avail !== null) {
+    if(p8Used > p8Avail) {
+      // ตรวจว่ามี P10 เสริมในรายการด้วยไหม
+      const borrowed = p8Used - p8Avail;
+      if(p10Avail !== null && borrowed <= p10Avail) {
+        // OK — P10 เสริมพอแล้ว ข้ามไป
+      } else {
+        const totalAvail = p8Avail + (p10Avail||0);
+        insufficient.push(`เสา 8" 300ซม.: ต้องการ ${p8Used+p10Used} มีเพียง ${totalAvail} (เสา 8": ${p8Avail}, เสา 10": ${p10Avail||0})`);
+      }
+    }
+  }
+
+  // ตรวจ P10: ถ้า P10 ถูกใช้เสริม P8-300 ให้ตรวจรวมกัน
+  if(p10Item && p10Avail !== null) {
+    const p10ForP8 = p8Item && p8Used > (p8Avail||0) ? Math.max(0, p8Used - (p8Avail||0)) : 0;
+    const p10Pure = p10Used - p10ForP8; // P10 ที่ขอเพิ่มเอง (ไม่ใช่ส่วนเสริม P8)
+    if(p10Used > p10Avail) {
+      insufficient.push(`เสา 10" 300ซม.: ต้องการ ${p10Used} มีเพียง ${Math.max(0,p10Avail)}`);
+    }
+  }
+
+  items.forEach(w=>{
+    if(w.code === 'P8-300' || w.code === 'P10') return; // จัดการแล้วข้างบน
+    if(s[w.code] === undefined) return;
+    const avail = (s[w.code]||0);
+    const alreadyRented = rented[w.code]||0;
+    const realAvail = avail - alreadyRented;
+    if(w.count > realAvail) {
+      const label = w.label||(WOOD_SIZES.find(x=>x.code===w.code)||{}).label||w.code;
+      insufficient.push(`${label} ${w.cm}ซม.: ต้องการ ${w.count} มีเพียง ${Math.max(0,realAvail)}`);
+    }
+  });
+  return insufficient;
+}
+
+// อัปเดต badge จำนวนคงเหลือบนปุ่ม
+function updateWoodBtnBadges() {
+  const s = getStock();
+  const rented = calcRented();
+  [...WOOD_SIZES, ...PILLAR_SIZES].forEach(sz=>{
+    const btn = document.getElementById('wbtn-'+sz.code);
+    if(!btn) return;
+    if(s[sz.code] === undefined) {
+      // ยังไม่กำหนดสต็อก — ไม่แสดง badge, ไม่ disable
+      const old = btn.querySelector('.stock-badge');
+      if(old) old.remove();
+      btn.disabled = false;
+      btn.style.opacity = '';
+      btn.style.cursor = '';
+      btn.title = '';
+      return;
+    }
+    const avail = Math.max(0, (s[sz.code]||0) - (rented[sz.code]||0));
+    let old = btn.querySelector('.stock-badge');
+    if(!old) { old = document.createElement('span'); old.className='stock-badge'; btn.appendChild(old); }
+
+    // P8-300 พิเศษ: รวมสต็อก P10 ด้วย
+    let effectiveAvail = avail;
+    let titleExtra = '';
+    if(sz.code === 'P8-300' && s['P10'] !== undefined) {
+      const p10Avail = Math.max(0, (s['P10']||0) - (rented['P10']||0));
+      effectiveAvail = avail + p10Avail;
+      titleExtra = ` (8": ${avail} + 10": ${p10Avail})`;
+    }
+
+    if(effectiveAvail <= 0) {
+      // สต็อกหมด — disable ปุ่ม + แสดง "หมด" สีแดง
+      old.textContent = 'หมด';
+      old.className = 'stock-badge out';
+      old.style.cssText = 'background:#ef4444;color:#fff;font-weight:700;font-size:10px;padding:1px 5px;border-radius:6px;';
+      btn.disabled = true;
+      btn.style.opacity = '0.5';
+      btn.style.cursor = 'not-allowed';
+      btn.title = 'สต็อกหมด';
+      // รีเซ็ต hover style ให้ไม่ตอบสนอง
+      btn.onmouseover = null;
+      btn.onmouseout = null;
+    } else {
+      // มีสต็อก — enable ปุ่มตามปกติ
+      old.textContent = effectiveAvail;
+      old.style.cssText = '';
+      old.className = 'stock-badge' + (effectiveAvail<=5?' low':'');
+      btn.disabled = false;
+      btn.style.opacity = '';
+      btn.style.cursor = '';
+      btn.title = titleExtra ? `คงเหลือ${titleExtra}` : '';
+      const isPillar = PILLAR_SIZES.find(x=>x.code===sz.code);
+      btn.onmouseover = function(){ this.style.borderColor=isPillar?'#7c3aed':'var(--accent)'; this.style.background=isPillar?'#f5f3ff':'var(--accent-light)'; };
+      btn.onmouseout = function(){ updateWoodBtnStyle(sz.code); };
+    }
+  });
+}
+
+// แสดง/render ตารางสต็อก
+function renderStockTable() {
+  const s = getStock();
+  const rented = calcRented();
+
+  // แบบคาน
+  const beamBody = document.getElementById('stock-beam-body');
+  if(beamBody) beamBody.innerHTML = WOOD_SIZES.map(sz=>{
+    const total = s[sz.code]!==undefined ? s[sz.code] : '';
+    const rent = rented[sz.code]||0;
+    const avail = total!=='' ? total-rent : '—';
+    const cls = total==='' ? '' : avail<=0 ? 'stock-out' : avail<=5 ? 'stock-low' : 'stock-ok';
+    return `<tr>
+      <td><strong>${sz.cm} ซม.</strong> <span style="color:var(--text3);font-size:12px;">(แบบคาน)</span></td>
+      <td><input class="stock-input" type="number" min="0" id="stk-${sz.code}" value="${total}" placeholder="—" oninput="updateStockRow('${sz.code}')"></td>
+      <td><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--accent2);">${rent}</span> แผ่น</td>
+      <td>${total!==''?`<span class="stock-pill ${cls}">${avail<=0?'หมด':avail+' แผ่น'}</span>`:'<span style="color:var(--text3);font-size:13px;">ยังไม่กำหนด</span>'}</td>
+    </tr>`;
+  }).join('');
+
+  // แบบเสา
+  const pillarBody = document.getElementById('stock-pillar-body');
+  if(pillarBody) pillarBody.innerHTML = PILLAR_SIZES.map(sz=>{
+    const total = s[sz.code]!==undefined ? s[sz.code] : '';
+    const rent = rented[sz.code]||0;
+    const avail = total!=='' ? total-rent : '—';
+    const cls = total==='' ? '' : avail<=0 ? 'stock-out' : avail<=3 ? 'stock-low' : 'stock-ok';
+    return `<tr>
+      <td><strong style="color:#7c3aed;">${sz.label}</strong></td>
+      <td><input class="stock-input" type="number" min="0" id="stk-${sz.code}" value="${total}" placeholder="—" oninput="updateStockRow('${sz.code}')"></td>
+      <td><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--accent2);">${rent}</span> ต้น</td>
+      <td>${total!==''?`<span class="stock-pill ${cls}">${avail<=0?'หมด':avail+' ต้น'}</span>`:'<span style="color:var(--text3);font-size:13px;">ยังไม่กำหนด</span>'}</td>
+    </tr>`;
+  }).join('');
+}
+
+function updateStockRow(code) {
+  // live update pill while typing — just re-render after save
+}
+
+async function saveStock() {
+  const s = {};
+  [...WOOD_SIZES, ...PILLAR_SIZES].forEach(sz=>{
+    const el = document.getElementById('stk-'+sz.code);
+    if(!el) return;
+    const val = el.value.trim();
+    if(val === '' || val === null || val === '') { s[sz.code] = null; }
+    else { s[sz.code] = Math.max(0, parseInt(val)||0); }
+  });
+  try {
+    showToast('⏳ กำลังบันทึกสต็อก...');
+    await saveStockToDB(s);
+    await loadStock();
+    renderStockTable();
+    updateWoodBtnBadges();
+    showToast('✅ บันทึกสต็อกสำเร็จ');
+  } catch(e) {
+    showToast('❌ ' + e.message);
+  }
+}
+
+
+// =============================================
+// ตั้งค่าข้อมูลร้านค้า (บันทึก/โหลดจาก MySQL)
+// =============================================
+const SHOP_KEY = 'shopSettings';
+
+// default ถ้า API ยังไม่มีข้อมูล
+const SHOP_DEFAULTS = {
+  name: 'หล่อฉ่าไม้แบบ',
+  addr: '346 ม.13 ต.วาวี อ.แม่สรวย จ.เชียงราย',
+  tel1: '061-253-5014',
+  tel2: '086-114-4070',
+  logo: ''
+};
+
+let _shopCache = null; // cache ใน memory
+
+function getShopSettings() {
+  if (_shopCache) return _shopCache;
+  // fallback: ลอง localStorage (เผื่อ API ยังไม่ตอบ)
+  try {
+    const raw = localStorage.getItem(SHOP_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return { ...SHOP_DEFAULTS };
+}
+
+// โหลดจากเครื่อง (localStorage)
+async function loadShopSettings() {
+  try {
+    const json = LocalAPI.getShop();
+    if (json.ok && json.settings && Object.keys(json.settings).length > 0) {
+      _shopCache = { ...SHOP_DEFAULTS, ...json.settings };
+      // sync ลง localStorage เป็น fallback
+      localStorage.setItem(SHOP_KEY, JSON.stringify(_shopCache));
+      return _shopCache;
+    }
+  } catch(e) {}
+  // fallback localStorage
+  const s = getShopSettings();
+  _shopCache = s;
+  return s;
+}
+
+// บันทึกลงเครื่อง (localStorage)
+async function saveShopSettingsToAPI(settings) {
+  const json = LocalAPI.saveShop({ ...settings });
+  if (!json.ok) throw new Error(json.error || 'บันทึกข้อมูลร้านไม่สำเร็จ');
+  // อัปเดต cache
+  _shopCache = { ...settings };
+  localStorage.setItem(SHOP_KEY, JSON.stringify(_shopCache));
+  return json;
+}
+
+function applyShopSettingsToHeader(settings) {
+  const h1 = document.querySelector('.app-header .logo-text h1');
+  if (h1) h1.textContent = settings.name || 'ร้านของฉัน';
+  const sub = document.querySelector('.app-header .logo-text .sub');
+  if (sub) sub.textContent = settings.addr || '';
+  const addr = document.querySelector('.app-header .logo-text .addr');
+  if (addr) {
+    const parts = [settings.tel1, settings.tel2].filter(Boolean);
+    addr.textContent = '📞 ' + (parts.length ? parts.join(' | ') : '—');
+  }
+  const logoImg = document.querySelector('.app-header .logo-svg');
+  if (logoImg && settings.logo) {
+    logoImg.src = settings.logo;
+  } else if (logoImg && !settings.logo) {
+    // คง logo เดิมไว้
+  }
+}
+
+function openShopSettings() {
+  const s = getShopSettings();
+  document.getElementById('ss-name').value = s.name || '';
+  document.getElementById('ss-addr').value = s.addr || '';
+  document.getElementById('ss-tel1').value = s.tel1 || '';
+  document.getElementById('ss-tel2').value = s.tel2 || '';
+  window._pendingLogo = undefined;
+
+  const prev = document.getElementById('shop-logo-preview');
+  if (s.logo) {
+    prev.innerHTML = `<img src="${s.logo}" style="width:100%;height:100%;object-fit:contain;">`;
+  } else {
+    prev.innerHTML = `<span style="font-size:24px;color:var(--text3);">🏪</span>`;
+  }
+  updateShopBillPreview();
+  ['ss-name','ss-addr','ss-tel1','ss-tel2'].forEach(id => {
+    document.getElementById(id).oninput = updateShopBillPreview;
+  });
+  document.getElementById('shop-settings-modal').classList.add('open');
+}
+
+function closeShopSettings() {
+  document.getElementById('shop-settings-modal').classList.remove('open');
+}
+
+function _getPreviewLogoSrc() {
+  if (window._pendingLogo !== undefined) return window._pendingLogo;
+  return getShopSettings().logo || '';
+}
+
+function updateShopBillPreview() {
+  const name = document.getElementById('ss-name').value.trim() || 'ชื่อร้าน';
+  const addr = document.getElementById('ss-addr').value.trim() || '';
+  const tel1 = document.getElementById('ss-tel1').value.trim();
+  const tel2 = document.getElementById('ss-tel2').value.trim();
+  const tels = [tel1, tel2].filter(Boolean).join(' | ');
+  const logoSrc = _getPreviewLogoSrc();
+  const logoHtml = logoSrc
+    ? `<img src="${logoSrc}" style="width:48px;height:48px;object-fit:contain;flex-shrink:0;">`
+    : `<div style="width:48px;height:48px;background:#f0ede8;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🏪</div>`;
+  document.getElementById('ss-bill-preview').innerHTML = `
+    <div style="text-align:center;">${logoHtml}</div>`;
+}
+
+function handleLogoUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) { showToast('❌ ไฟล์ใหญ่เกิน 2MB'); return; }
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    window._pendingLogo = e.target.result;
+    const prev = document.getElementById('shop-logo-preview');
+    prev.innerHTML = `<img src="${window._pendingLogo}" style="width:100%;height:100%;object-fit:contain;">`;
+    updateShopBillPreview();
+  };
+  reader.readAsDataURL(file);
+  event.target.value = '';
+}
+
+function clearShopLogo() {
+  window._pendingLogo = '';
+  document.getElementById('shop-logo-preview').innerHTML =
+    `<span style="font-size:24px;color:var(--text3);">🏪</span>`;
+  updateShopBillPreview();
+}
+
+async function saveShopSettings() {
+  const name = document.getElementById('ss-name').value.trim();
+  if (!name) { showToast('⚠️ กรุณากรอกชื่อร้าน'); return; }
+  const logo = window._pendingLogo !== undefined ? window._pendingLogo : getShopSettings().logo;
+  const settings = {
+    name,
+    addr: document.getElementById('ss-addr').value.trim(),
+    tel1: document.getElementById('ss-tel1').value.trim(),
+    tel2: document.getElementById('ss-tel2').value.trim(),
+    logo: logo || ''
+  };
+  try {
+    showToast('⏳ กำลังบันทึก...');
+    await saveShopSettingsToAPI(settings);
+    applyShopSettingsToHeader(settings);
+    window._pendingLogo = undefined;
+    closeShopSettings();
+    showToast('✅ บันทึกข้อมูลร้านสำเร็จ');
+  } catch(e) {
+    showToast('❌ ' + e.message);
+  }
+}
+
+// build receipt header สำหรับบิล
+function buildReceiptHeader(title) {
+  const s = getShopSettings();
+  const name = s.name || 'ร้านของฉัน';
+  const addr = s.addr || '';
+  const tels = [s.tel1, s.tel2].filter(Boolean).join(' | ');
+  const logoHtml = s.logo
+    ? `<img src="${s.logo}" style="width:100%;max-width:100%;display:block;object-fit:contain;margin-bottom:6px;">`
+    : '';
+  return `
+    <div style="margin-bottom:8px;padding-top:6px;padding-bottom:6px;border-bottom:1px dashed #000;">
+      ${logoHtml}
+      <div style="text-align:center;"><span style="font-size:11px;font-weight:700;border:1px solid #000;display:inline-block;padding:1px 10px;">${title}</span></div>
+    </div>`;
+}
+
+document.getElementById('shop-settings-modal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeShopSettings();
+});
+
+// โหลดข้อมูลร้านเมื่อเปิดหน้า
+(async function initShopSettings() {
+  const s = await loadShopSettings();
+  applyShopSettingsToHeader(s);
+})();
+
+initRentForm();
+(async()=>{
+  try { await loadStock(); } catch(e){}
+  try { await fetchAllRentals(); } catch(e){}
+  updateWoodBtnBadges();
+})();
+</script>
+<script>
+// ลงทะเบียน Service Worker เพื่อให้แอพทำงานออฟไลน์ได้
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(err => {
+      console.warn('Service worker registration failed:', err);
+    });
+  });
+}
+</script>
+</body>
+</html>
